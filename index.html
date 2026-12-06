@@ -430,7 +430,7 @@
     <div class="lib-grid" id="seGrid" style="display:none"></div>
     <div class="lib-grid" id="maGrid" style="display:none"></div>
     <div class="lib-empty" id="libEmpty" style="display:none"></div>
-    <div class="app-version" id="appVersion">Version 06/12 · design iPad</div>
+    <div class="app-version" id="appVersion">Version 06/12 · correctif grand écran</div>
   </div>
 </div>
 
@@ -4343,7 +4343,7 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
     try{ (await Store.all()).forEach(r => libCache.set(r.id, r)); }catch(err){}
     try{ (await Store.all('sessions')).forEach(r => seCache.set(r.id, r)); }catch(err){}
     try{ (await Store.all('players')).forEach(r => plCache.set(r.id, r)); }catch(err){}
-    try{ (await Store.all('matches')).forEach(r => maCache.set(r.id, r)); }catch(err){}
+    try{ (await Store.all('matches')).forEach(r => { try{ maCache.set(r.id, Object.assign({}, r, normalizeMatch(r, true))); }catch(e){ maCache.set(r.id, r); } }); }catch(err){}
     await migrateLegacyDraft();
     renderLibrary();
     if(!Store.persistent) toast("Stockage indisponible : la bibliothèque ne sera pas conservée après fermeture");
