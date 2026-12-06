@@ -115,6 +115,64 @@
   .mini-btn{ min-width:40px; height:34px; border-radius:8px; background:var(--bg-panel-2); border:1px solid #2C3D4B; color:var(--ink); font-family:'Barlow',sans-serif; font-weight:600; font-size:13px; cursor:pointer; padding:0 10px; }
   .mini-btn:disabled{ opacity:.3; }
   .se-card-thumb{ height:96px; }
+  /* ---------- Effectif ---------- */
+  .ro-head, .ro-row{ display:grid; grid-template-columns: 70px minmax(120px,1.2fr) minmax(120px,1fr) 190px 44px 44px; gap:8px; align-items:center; }
+  .ro-head{ font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-dim); padding:0 2px 6px; }
+  .ro-row{ margin-bottom:8px; }
+  .ro-row .modal-input{ margin:0; padding:8px 10px; }
+  .ro-num{ text-align:center; font-family:'Oswald',sans-serif; font-weight:600; }
+  .ro-cat button{ font-size:12px; padding:7px 10px; }
+  .mini-btn.on{ background:var(--gold); border-color:var(--gold); color:#1A1204; }
+  .ro-note{ font-size:12px; color:var(--ink-dim); margin-top:16px; line-height:1.4; }
+  /* ---------- Match ---------- */
+  .ma-kind{ font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--gold); }
+  .ma-kind.premiere{ color:var(--team-a); }
+  .ma-form{ display:grid; grid-template-columns: 170px auto 1fr; gap:4px 14px; align-items:end; margin-bottom:6px; }
+  .ma-form .pill-toggle{ margin-bottom:8px; }
+  .ma-form .pill-toggle button{ padding:9px 14px; font-size:13px; }
+  .ma-section{ background:var(--bg-panel); border:1px solid #24323D; border-radius:12px; padding:12px; margin-bottom:12px; }
+  .ma-sec-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; flex-wrap:wrap; }
+  .ma-sec-title{ font-family:'Oswald',sans-serif; font-weight:600; font-size:15px; text-transform:uppercase; letter-spacing:.03em; }
+  .ma-sec-info{ font-size:12px; color:var(--ink-dim); }
+  .pres-wrap{ display:flex; flex-wrap:wrap; gap:7px; }
+  .pres-chip{ display:flex; align-items:center; gap:7px; padding:6px 12px 6px 6px; border-radius:999px; background:var(--bg-panel-2); border:1px solid #2C3D4B; color:var(--ink-dim); font-family:'Barlow',sans-serif; font-weight:600; font-size:13.5px; cursor:pointer; }
+  .pres-chip .pc-num{ min-width:26px; height:26px; border-radius:50%; background:#22313D; color:var(--ink); display:flex; align-items:center; justify-content:center; font-family:'Oswald',sans-serif; font-size:12.5px; }
+  .pres-chip.on{ background:#1F3A4A; border-color:var(--team-a); color:var(--ink); }
+  .pres-chip.on .pc-num{ background:var(--team-a); color:#0E141B; }
+  .pres-chip.anc .pc-nom::after{ content:' ·'; color:var(--gold); }
+  .mt-wrap{ overflow-x:auto; }
+  .mt-row{ display:grid; gap:6px; align-items:center; padding:3px 0; border-bottom:1px solid #1E2B36; min-width:520px; }
+  .mt-head{ font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-dim); border-bottom:1px solid #2C3D4B; }
+  .mt-head .mt-cell{ text-align:center; } .mt-head .mt-cell:nth-child(2){ text-align:left; }
+  .mt-cell{ font-size:14px; }
+  .mt-num{ text-align:center; font-family:'Oswald',sans-serif; font-weight:600; }
+  .mt-nom{ font-weight:600; }
+  .mt-anc{ margin-left:7px; font-size:10.5px; font-weight:700; color:var(--gold); text-transform:uppercase; }
+  .mt-box{ height:38px; border-radius:9px; border:1px solid #33465A; background:var(--bg-panel-2); color:#0E141B; font-size:19px; font-weight:700; cursor:pointer; }
+  .mt-box.on{ background:var(--gold); border-color:var(--gold); }
+  .mt-time{ display:flex; align-items:center; gap:7px; font-size:12px; color:var(--ink-dim); }
+  .mt-time .bar{ flex:1; height:7px; border-radius:4px; background:#22313D; overflow:hidden; }
+  .mt-time .bar i{ display:block; height:100%; background:var(--team-a); border-radius:4px; }
+  .mt-time b{ font-weight:600; min-width:44px; text-align:right; }
+  .mt-foot{ border-bottom:none; font-size:12px; color:var(--ink-dim); }
+  .mt-sum{ text-align:center; line-height:1.15; font-size:13px; }
+  .mt-sum small{ display:block; font-size:11px; }
+  .mt-sum .ok{ color:#7FC79A; } .mt-sum .ko{ color:var(--danger); font-weight:700; }
+  .rot-wrap{ display:grid; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:14px; }
+  .rot-title{ font-family:'Oswald',sans-serif; font-weight:600; font-size:14px; text-transform:uppercase; margin-bottom:6px; }
+  .rot-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:5px; }
+  .rot-cell{ position:relative; height:64px; border-radius:9px; border:1px solid #33465A; background:var(--court-fill); color:var(--ink); cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:4px; font-family:'Barlow',sans-serif; }
+  .rot-cell.setter{ box-shadow: inset 0 0 0 2px var(--gold); }
+  .rot-cell .rc-pos{ position:absolute; top:4px; left:6px; font-size:10px; font-weight:700; color:#A9C3CF; }
+  .rot-cell .rc-num{ font-family:'Oswald',sans-serif; font-weight:600; font-size:20px; line-height:1; }
+  .rot-cell .rc-nom{ font-size:11.5px; font-weight:600; margin-top:3px; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .rot-cell.server::after{ content:'▲'; position:absolute; bottom:3px; right:6px; font-size:9px; color:var(--gold); }
+  .rot-serve{ font-size:11px; color:var(--ink-dim); text-align:right; margin-top:4px; }
+  @media (max-width: 760px){
+    .ro-head{ display:none; }
+    .ro-row{ grid-template-columns: 60px 1fr 1fr; }
+    .ma-form{ grid-template-columns: 1fr 1fr; }
+  }
   /* ---------- Sélection d'exercices ---------- */
   .modal-card.picker{ max-width:640px; max-height:88vh; display:flex; flex-direction:column; }
   .modal-card.picker .search{ flex:none; margin-bottom:6px; }
@@ -259,12 +317,15 @@
         <div class="pill-toggle">
           <button id="tabEx" class="active">Exercices</button>
           <button id="tabSe">Séances</button>
+          <button id="tabMa">Matchs</button>
         </div>
         <div class="lib-count" id="libCount"></div>
       </div>
       <div class="lib-actions">
         <button class="icon-btn primary" id="libNew">+ Nouvel exercice</button>
         <button class="icon-btn primary" id="libNewSe" style="display:none">+ Nouvelle séance</button>
+        <button class="icon-btn primary" id="libNewMatch" style="display:none">+ Nouveau match</button>
+        <button class="icon-btn" id="libRoster" style="display:none">Effectif</button>
         <button class="icon-btn" id="libImport">Importer .json</button>
         <button class="icon-btn" id="libBackup">Sauvegarder tout</button>
         <input type="file" id="libFile" accept="application/json,.json" multiple style="display:none">
@@ -284,8 +345,9 @@
   <div class="lib-body">
     <div class="lib-grid" id="libGrid"></div>
     <div class="lib-grid" id="seGrid" style="display:none"></div>
+    <div class="lib-grid" id="maGrid" style="display:none"></div>
     <div class="lib-empty" id="libEmpty" style="display:none"></div>
-    <div class="app-version" id="appVersion">Version 06/12 · export PDF</div>
+    <div class="app-version" id="appVersion">Version 06/12 · matchs</div>
   </div>
 </div>
 
@@ -342,6 +404,59 @@
     </div>
     <div id="seItems"></div>
     <div class="lib-empty" id="seEmpty" style="display:none"><strong>Séance vide</strong>Ajoute des exercices depuis ta bibliothèque. Ce sont des copies : tu peux les adapter pour cette séance sans toucher à l'original.</div>
+  </div>
+</div>
+
+<div class="view hidden" id="rosterView">
+  <header>
+    <div class="title-wrap">
+      <button class="back-btn" id="roBack"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Matchs</button>
+      <div class="title"><span>Effectif</span><small id="roCount"></small></div>
+    </div>
+    <div class="header-right">
+      <button class="icon-btn primary" id="roAdd">+ Ajouter une joueuse</button>
+    </div>
+  </header>
+  <div class="lib-body">
+    <div class="ro-head"><span>N°</span><span>Prénom</span><span>Licence</span><span>Statut</span><span>Cap.</span><span></span></div>
+    <div id="rosterRows"></div>
+    <div class="lib-empty" id="roEmpty" style="display:none"><strong>Effectif vide</strong>Ajoute tes joueuses une par une, ou importe le fichier d'effectif avec « Importer .json » dans le catalogue.</div>
+    <div class="ro-note">Le statut « ancienne / nouvelle » sert à la répartition automatique de la réserve (au moins 2 anciennes par set). L'effectif reste sur cet appareil.</div>
+  </div>
+</div>
+
+<div class="view hidden" id="matchView">
+  <header>
+    <div class="title-wrap">
+      <button class="back-btn" id="maBack"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Matchs</button>
+      <div class="title"><span id="maTitle">Match</span><small>Enregistré automatiquement</small></div>
+    </div>
+    <div class="header-right">
+      <button class="icon-btn" id="maPdf">Feuille PDF</button>
+    </div>
+  </header>
+  <div class="lib-body">
+    <div class="ma-form">
+      <label class="se-field"><span class="field-label">Date</span><input class="modal-input" type="date" id="maDate"></label>
+      <div class="se-field"><span class="field-label">Type</span>
+        <div class="pill-toggle" id="maType"><button data-type="reserve">Réserve · 3 sets</button><button data-type="premiere">Première · 5 sets</button></div>
+      </div>
+      <label class="se-field"><span class="field-label">Adversaire (facultatif)</span><input class="modal-input" id="maAdv" placeholder="Ex. VC Gembloux"></label>
+    </div>
+    <div class="ma-section">
+      <div class="ma-sec-head"><span class="ma-sec-title">Joueuses sur la feuille</span><span class="ma-sec-info" id="maSheetCount"></span></div>
+      <div class="pres-wrap" id="maPresence"></div>
+    </div>
+    <div class="ma-section">
+      <div class="ma-sec-head"><span class="ma-sec-title">Qui joue quel set</span>
+        <button class="icon-btn primary" id="maAuto">Répartir automatiquement</button></div>
+      <div class="mt-wrap"><div id="maTable"></div></div>
+      <div class="lib-empty" id="maTableEmpty" style="display:none;padding:24px">Coche les joueuses présentes ci-dessus.</div>
+    </div>
+    <div class="ma-section">
+      <div class="ma-sec-head"><span class="ma-sec-title">Rotations</span><span class="ma-sec-info">Touche une case pour y placer une joueuse</span></div>
+      <div class="rot-wrap" id="maGrids"></div>
+    </div>
   </div>
 </div>
 
@@ -2053,18 +2168,20 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
       try{
         if(!window.indexedDB) throw new Error('IndexedDB indisponible');
         db = await new Promise((res, rej) => {
-          const r = indexedDB.open('volley-catalogue', 2);
+          const r = indexedDB.open('volley-catalogue', 3);
           r.onupgradeneeded = () => {
             const d = r.result;
             if(!d.objectStoreNames.contains('exercises')) d.createObjectStore('exercises', { keyPath: 'id' });
             if(!d.objectStoreNames.contains('sessions')) d.createObjectStore('sessions', { keyPath: 'id' });
+            if(!d.objectStoreNames.contains('players')) d.createObjectStore('players', { keyPath: 'id' });
+            if(!d.objectStoreNames.contains('matches')) d.createObjectStore('matches', { keyPath: 'id' });
           };
           r.onsuccess = () => res(r.result);
           r.onerror = () => rej(r.error);
         });
         // demande au navigateur de ne pas effacer les données en cas de manque de place
         if(navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
-      }catch(err){ memory = { exercises: new Map(), sessions: new Map() }; }
+      }catch(err){ memory = { exercises: new Map(), sessions: new Map(), players: new Map(), matches: new Map() }; }
     }
     // name : 'exercises' (bibliothèque) ou 'sessions' (séances)
     const os = (name, mode) => db.transaction(name, mode).objectStore(name);
@@ -2143,7 +2260,11 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
   const libraryView = document.getElementById('libraryView');
   const editorView = document.getElementById('editorView');
   const seanceView = document.getElementById('seanceView');
+  const rosterView = document.getElementById('rosterView');
+  const matchView = document.getElementById('matchView');
   function showView(v){
+    rosterView.classList.toggle('hidden', v !== 'roster');
+    matchView.classList.toggle('hidden', v !== 'match');
     libraryView.classList.toggle('hidden', v !== 'library');
     editorView.classList.toggle('hidden', v !== 'editor');
     seanceView.classList.toggle('hidden', v !== 'seance');
@@ -2305,13 +2426,18 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
   function plural(n, one, many){ return n + ' ' + (n > 1 ? many : one); }
 
   function renderLibrary(){
-    const isSe = libState.tab === 'se';
-    exFilters.style.display = isSe ? 'none' : '';
-    libGrid.style.display = isSe ? 'none' : '';
+    const tab = libState.tab || 'ex';
+    const isSe = tab === 'se', isMa = tab === 'ma', isEx = tab === 'ex';
+    exFilters.style.display = isEx ? '' : 'none';
+    libGrid.style.display = isEx ? '' : 'none';
     seGrid.style.display = isSe ? '' : 'none';
-    document.getElementById('libNew').style.display = isSe ? 'none' : '';
+    maGrid.style.display = isMa ? '' : 'none';
+    document.getElementById('libNew').style.display = isEx ? '' : 'none';
     document.getElementById('libNewSe').style.display = isSe ? '' : 'none';
+    document.getElementById('libNewMatch').style.display = isMa ? '' : 'none';
+    document.getElementById('libRoster').style.display = isMa ? '' : 'none';
     if(isSe){ renderSeanceList(); return; }
+    if(isMa){ renderMatchList(); return; }
     const recs = [...libCache.values()];
     libCount.textContent = plural(recs.length, 'exercice', 'exercices');
 
@@ -2467,10 +2593,10 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
   document.getElementById('libBackup').addEventListener('click', () => {
     const recs = [...libCache.values()];
     const ses = [...seCache.values()].filter(se => !isEmptySeance(se));
-    if(!recs.length && !ses.length){ toast('Rien à sauvegarder pour le moment'); return; }
+    const pls = [...plCache.values()], mas = [...maCache.values()];
+    if(!recs.length && !ses.length && !pls.length && !mas.length){ toast('Rien à sauvegarder pour le moment'); return; }
     const d = new Date();
-    downloadJson({ type: 'bibliotheque-volley', version: 2, exportedAt: d.toISOString(), exercises: recs, seances: ses }, 'bibliotheque-volley-' + todayIso() + '.json');
-    toast(plural(recs.length, 'exercice', 'exercices') + ' et ' + plural(ses.length, 'séance', 'séances') + ' sauvegardés');
+    downloadJson({ type: 'bibliotheque-volley', version: 3, exportedAt: d.toISOString(), exercises: recs, seances: ses, players: pls, matches: mas }, 'bibliotheque-volley-' + todayIso() + '.json');
   });
 
   // Import : un ou plusieurs exercices .json, ou une sauvegarde complète
@@ -2481,10 +2607,25 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
     if(files.length) await importFiles(files);
   });
   async function importFiles(files){
-    let added = 0, updated = 0, failed = 0, seAdded = 0;
+    let added = 0, updated = 0, failed = 0, seAdded = 0, plAdded = 0, maAdded = 0;
     for(const f of files){
       let data;
       try{ data = JSON.parse(await f.text()); }catch(err){ failed++; continue; }
+      if(data && Array.isArray(data.players)){
+        for(const px of data.players){
+          try{
+            // même numéro + même prénom déjà présent : on met à jour au lieu de dupliquer
+            const twin = [...plCache.values()].find(o => o.id === px.id || (o.nom && o.nom === px.nom && String(o.num) === String(px.num)));
+            const pl = normalizePlayer(twin ? { ...px, id: twin.id } : px, true);
+            await Store.put(pl, 'players'); plCache.set(pl.id, pl); plAdded++;
+          }catch(err){ failed++; }
+        }
+      }
+      if(data && Array.isArray(data.matches)){
+        for(const mx of data.matches){
+          try{ const mm = normalizeMatch(mx, true); await Store.put(mm, 'matches'); maCache.set(mm.id, mm); maAdded++; }catch(err){ failed++; }
+        }
+      }
       if(data && Array.isArray(data.seances)){
         for(const sx of data.seances){
           try{
@@ -2508,7 +2649,7 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
             if(existed) updated++; else added++;
           }catch(err){ failed++; }
         }
-      } else if(!(data && Array.isArray(data.seances))){
+      } else if(!(data && (Array.isArray(data.seances) || Array.isArray(data.players) || Array.isArray(data.matches)))){
         try{
           const rec = makeRecord(data);
           await Store.put(rec);
@@ -2522,6 +2663,8 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
     if(added) msg.push(plural(added, 'exercice importé', 'exercices importés'));
     if(updated) msg.push(plural(updated, 'mis à jour', 'mis à jour'));
     if(seAdded) msg.push(plural(seAdded, 'séance restaurée', 'séances restaurées'));
+    if(plAdded) msg.push(plural(plAdded, 'joueuse', 'joueuses') + ' dans l\'effectif');
+    if(maAdded) msg.push(plural(maAdded, 'match restauré', 'matchs restaurés'));
     if(failed) msg.push(plural(failed, 'fichier non reconnu', 'fichiers non reconnus'));
     toast(msg.join(' · ') || 'Aucun exercice importé');
   }
@@ -2590,10 +2733,12 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
     libState.tab = t;
     tabEx.classList.toggle('active', t === 'ex');
     tabSe.classList.toggle('active', t === 'se');
+    document.getElementById('tabMa').classList.toggle('active', t === 'ma');
     renderLibrary();
   }
   tabEx.addEventListener('click', () => setTab('ex'));
   tabSe.addEventListener('click', () => setTab('se'));
+  document.getElementById('tabMa').addEventListener('click', () => setTab('ma'));
 
   function renderSeanceList(){
     const list = [...seCache.values()].sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.updatedAt - a.updatedAt));
@@ -3346,6 +3491,597 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
     finally{ pdfBusy = false; }
   }
 
+  // ============================================================
+  //  MATCHS — effectif, feuille de match, répartition réserve, rotations
+  // ============================================================
+  const plCache = new Map();   // id → joueuse { id, num, nom, licence, cat:'ancienne'|'nouvelle', capitaine }
+  const maCache = new Map();   // id → match
+  const POS = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+  const GRID_ORDER = [3, 2, 1, 4, 5, 0];       // affichage : IV III II / V VI I
+  const SET_POINTS = { reserve: [25, 25, 15], premiere: [25, 25, 25, 25, 15] };
+  const MAX_SHEET = 12;
+  let currentMatchId = null;
+
+  function normalizePlayer(d, keepId){
+    return {
+      id: (keepId && d.id) || newId(),
+      num: d.num === '' || d.num === undefined || d.num === null ? '' : String(d.num).trim(),
+      nom: String(d.nom || '').trim(),
+      licence: String(d.licence || '').trim(),
+      cat: d.cat === 'ancienne' ? 'ancienne' : 'nouvelle',
+      capitaine: !!d.capitaine,
+      updatedAt: d.updatedAt || Date.now()
+    };
+  }
+  function sortedPlayers(list){
+    return list.slice().sort((a, b) => {
+      const na = parseInt(a.num, 10), nb = parseInt(b.num, 10);
+      if(isNaN(na) !== isNaN(nb)) return isNaN(na) ? 1 : -1;
+      return (na - nb) || a.nom.localeCompare(b.nom, 'fr');
+    });
+  }
+  function nSets(m){ return SET_POINTS[m.type].length; }
+  function normalizeMatch(d, keepId){
+    const now = Date.now();
+    const type = d.type === 'premiere' ? 'premiere' : 'reserve';
+    const n = SET_POINTS[type].length;
+    const played = {};
+    Object.keys(d.played || {}).forEach(pid => {
+      const arr = Array.isArray(d.played[pid]) ? d.played[pid] : [];
+      played[pid] = Array.from({ length: n }, (_, k) => !!arr[k]);
+    });
+    const grids = Array.from({ length: n }, (_, k) => {
+      const g = (Array.isArray(d.grids) && Array.isArray(d.grids[k])) ? d.grids[k] : [];
+      return Array.from({ length: 6 }, (_, j) => g[j] || null);
+    });
+    return {
+      id: (keepId && d.id) || newId(),
+      createdAt: (keepId && d.createdAt) || now,
+      updatedAt: (keepId && d.updatedAt) || now,
+      date: /^\d{4}-\d{2}-\d{2}$/.test(d.date || '') ? d.date : todayIso(),
+      type, adversaire: String(d.adversaire || ''),
+      sheet: Array.isArray(d.sheet) ? d.sheet.slice(0, MAX_SHEET) : [],
+      snap: d.snap && typeof d.snap === 'object' ? d.snap : {},
+      played, grids
+    };
+  }
+  async function putPlayer(p){ p.updatedAt = Date.now(); plCache.set(p.id, p); try{ await Store.put(p, 'players'); }catch(err){ toast("Impossible d'enregistrer"); } }
+  async function putMatch(m){ m.updatedAt = Date.now(); maCache.set(m.id, m); try{ await Store.put(m, 'matches'); }catch(err){ toast("Impossible d'enregistrer"); } }
+  // Données d'une joueuse dans un match (effectif à jour, sinon instantané gardé dans le match)
+  function pInfo(m, pid){
+    const p = plCache.get(pid);
+    if(p) return p;
+    return m.snap[pid] || { id: pid, num: '', nom: '?', licence: '', cat: 'nouvelle', capitaine: false };
+  }
+  function pLabel(p){ return (p.num !== '' ? p.num + ' · ' : '') + p.nom; }
+
+  // ---------- Onglet Matchs (liste) ----------
+  const maGrid = document.getElementById('maGrid');
+  function renderMatchList(){
+    const list = [...maCache.values()].sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.updatedAt - a.updatedAt));
+    libCount.textContent = plural(list.length, 'match', 'matchs') + ' · ' + plural(plCache.size, 'joueuse', 'joueuses');
+    maGrid.innerHTML = '';
+    list.forEach(m => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      const body = document.createElement('div');
+      body.className = 'card-body';
+      const kind = document.createElement('div');
+      kind.className = 'ma-kind ' + m.type;
+      kind.textContent = m.type === 'reserve' ? 'Réserve · 3 sets' : 'Première · 5 sets';
+      body.appendChild(kind);
+      const name = document.createElement('div');
+      name.className = 'card-name';
+      name.textContent = formatDate(m.date, true);
+      body.appendChild(name);
+      if(m.adversaire){
+        const adv = document.createElement('div');
+        adv.className = 'card-meta'; adv.style.color = 'var(--ink)';
+        adv.textContent = 'Contre ' + m.adversaire;
+        body.appendChild(adv);
+      }
+      const foot = document.createElement('div');
+      foot.className = 'card-foot';
+      const meta = document.createElement('div');
+      meta.className = 'card-meta';
+      meta.textContent = plural(m.sheet.length, 'joueuse', 'joueuses') + ' sur la feuille';
+      foot.appendChild(meta);
+      const more = document.createElement('button');
+      more.className = 'card-more'; more.textContent = '⋯';
+      more.addEventListener('click', (e) => { e.stopPropagation(); openMatchSheetMenu(m.id); });
+      foot.appendChild(more);
+      body.appendChild(foot);
+      card.appendChild(body);
+      card.addEventListener('click', () => openMatch(m.id));
+      maGrid.appendChild(card);
+    });
+    if(!list.length){
+      libEmpty.innerHTML = plCache.size
+        ? '<strong>Aucun match</strong>Crée un match avec « Nouveau match » : coche les présentes, laisse l\'appli répartir la réserve, puis exporte la feuille en PDF.'
+        : '<strong>Commence par l\'effectif</strong>Ajoute tes joueuses dans « Effectif » (prénom, numéro, licence, ancienne ou nouvelle), ou importe le fichier d\'effectif.';
+      libEmpty.style.display = 'block';
+    } else libEmpty.style.display = 'none';
+  }
+  function openMatchSheetMenu(id){
+    const m = maCache.get(id);
+    if(!m) return;
+    actionSheet(formatDate(m.date, true) + ' — ' + (m.type === 'reserve' ? 'Réserve' : 'Première'), [
+      ['Ouvrir', () => openMatch(id)],
+      ['Feuille de match en PDF', () => exportMatchPdf(id)],
+      ['Dupliquer (même feuille, pour aujourd\'hui)', () => duplicateMatch(id)],
+      ['Supprimer', () => deleteMatch(id), true],
+    ]);
+  }
+  async function duplicateMatch(id){
+    const src = maCache.get(id);
+    if(!src) return;
+    const copy = normalizeMatch(JSON.parse(JSON.stringify(src)), false);
+    copy.date = todayIso();
+    await putMatch(copy);
+    renderLibrary();
+    toast('Match dupliqué');
+  }
+  async function deleteMatch(id){
+    const m = maCache.get(id);
+    if(!m) return;
+    const ok = await openModal({ title: 'Supprimer le match', message: 'Le match du ' + formatDate(m.date, true) + ' sera supprimé.', confirmLabel: 'Supprimer', danger: true });
+    if(!ok) return;
+    maCache.delete(id);
+    try{ await Store.del(id, 'matches'); }catch(err){}
+    renderLibrary();
+    toast('Match supprimé');
+  }
+  document.getElementById('libNewMatch').addEventListener('click', () => {
+    if(!plCache.size){ toast("Ajoute d'abord tes joueuses dans l'effectif"); openRoster(); return; }
+    const m = normalizeMatch({ date: todayIso(), type: 'reserve' }, false);
+    putMatch(m);
+    openMatch(m.id);
+  });
+  document.getElementById('libRoster').addEventListener('click', () => openRoster());
+
+  // ============================================================
+  //  EFFECTIF
+  // ============================================================
+  const rosterRows = document.getElementById('rosterRows');
+  function openRoster(){ showView('roster'); renderRoster(); }
+  document.getElementById('roBack').addEventListener('click', () => { showView('library'); setTab('ma'); });
+  document.getElementById('roAdd').addEventListener('click', async () => {
+    const p = normalizePlayer({ nom: '', cat: 'nouvelle' }, false);
+    await putPlayer(p);
+    renderRoster();
+    const inputs = rosterRows.querySelectorAll('[data-pid="' + p.id + '"] input');
+    if(inputs[1]) inputs[1].focus();
+  });
+  function renderRoster(){
+    const list = sortedPlayers([...plCache.values()]);
+    document.getElementById('roCount').textContent = plural(list.length, 'joueuse', 'joueuses')
+      + ' · ' + plural(list.filter(p => p.cat === 'ancienne').length, 'ancienne', 'anciennes');
+    rosterRows.innerHTML = '';
+    list.forEach(p => {
+      const row = document.createElement('div');
+      row.className = 'ro-row';
+      row.dataset.pid = p.id;
+      const num = document.createElement('input');
+      num.className = 'modal-input ro-num'; num.inputMode = 'numeric'; num.placeholder = 'N°'; num.value = p.num;
+      num.addEventListener('change', () => { p.num = num.value.trim(); putPlayer(p); renderRoster(); });
+      const nom = document.createElement('input');
+      nom.className = 'modal-input ro-nom'; nom.placeholder = 'Prénom'; nom.value = p.nom;
+      nom.addEventListener('input', () => { p.nom = nom.value; putPlayer(p); });
+      const lic = document.createElement('input');
+      lic.className = 'modal-input ro-lic'; lic.placeholder = 'N° de licence'; lic.value = p.licence;
+      lic.addEventListener('input', () => { p.licence = lic.value.trim(); putPlayer(p); });
+      const cat = document.createElement('div');
+      cat.className = 'pill-toggle ro-cat';
+      ['ancienne', 'nouvelle'].forEach(c => {
+        const b = document.createElement('button');
+        b.textContent = c === 'ancienne' ? 'Ancienne' : 'Nouvelle';
+        b.className = p.cat === c ? 'active' : '';
+        b.addEventListener('click', () => { p.cat = c; putPlayer(p); renderRoster(); });
+        cat.appendChild(b);
+      });
+      const cap = document.createElement('button');
+      cap.className = 'mini-btn ro-cap' + (p.capitaine ? ' on' : '');
+      cap.textContent = 'C';
+      cap.title = 'Capitaine';
+      cap.addEventListener('click', () => {
+        const was = p.capitaine;
+        plCache.forEach(o => { if(o.capitaine && o.id !== p.id){ o.capitaine = false; putPlayer(o); } });
+        p.capitaine = !was; putPlayer(p); renderRoster();
+      });
+      const del = document.createElement('button');
+      del.className = 'mini-btn'; del.textContent = '✕'; del.title = 'Retirer de l\'effectif';
+      del.addEventListener('click', async () => {
+        const ok = await openModal({ title: 'Retirer de l\'effectif', message: '« ' + (p.nom || 'Sans nom') + ' » sera retirée de l\'effectif. Les matchs déjà préparés la gardent.', confirmLabel: 'Retirer', danger: true });
+        if(!ok) return;
+        plCache.delete(p.id);
+        try{ await Store.del(p.id, 'players'); }catch(err){}
+        renderRoster();
+      });
+      [num, nom, lic, cat, cap, del].forEach(e => row.appendChild(e));
+      rosterRows.appendChild(row);
+    });
+    document.getElementById('roEmpty').style.display = list.length ? 'none' : 'block';
+  }
+
+  // ============================================================
+  //  MATCH
+  // ============================================================
+  const maDate = document.getElementById('maDate');
+  const maAdv = document.getElementById('maAdv');
+  const maTitle = document.getElementById('maTitle');
+  function curMa(){ return maCache.get(currentMatchId); }
+  function openMatch(id){
+    const m = maCache.get(id);
+    if(!m){ showView('library'); renderLibrary(); return; }
+    currentMatchId = id;
+    lastReserveSig = null;   // une nouvelle répartition repart de zéro
+    // met à jour l'instantané des joueuses de la feuille
+    m.sheet.forEach(pid => { const p = plCache.get(pid); if(p) m.snap[pid] = { id: p.id, num: p.num, nom: p.nom, licence: p.licence, cat: p.cat, capitaine: p.capitaine }; });
+    maDate.value = m.date;
+    maAdv.value = m.adversaire;
+    showView('match');
+    renderMatch();
+  }
+  function updateMaTitle(){
+    const m = curMa();
+    if(m) maTitle.textContent = formatDate(m.date, true) + ' — ' + (m.type === 'reserve' ? 'Réserve' : 'Première');
+  }
+  maDate.addEventListener('input', () => { const m = curMa(); if(!m) return; m.date = maDate.value || todayIso(); updateMaTitle(); putMatch(m); });
+  maAdv.addEventListener('input', () => { const m = curMa(); if(!m) return; m.adversaire = maAdv.value; putMatch(m); });
+  document.querySelectorAll('#maType button').forEach(b => b.addEventListener('click', async () => {
+    const m = curMa();
+    if(!m || m.type === b.dataset.type) return;
+    const hasData = Object.values(m.played).some(a => a.some(Boolean)) || m.grids.some(g => g.some(Boolean));
+    if(hasData){
+      const ok = await openModal({ title: 'Changer le type de match', message: 'Les sets cochés et les grilles de rotation seront remis à zéro. La liste des joueuses sur la feuille est conservée.', confirmLabel: 'Changer' });
+      if(!ok) return;
+    }
+    m.type = b.dataset.type;
+    const fresh = normalizeMatch({ ...m, played: {}, grids: [] }, true);
+    Object.assign(m, { played: fresh.played, grids: fresh.grids });
+    await putMatch(m);
+    renderMatch();
+  }));
+  document.getElementById('maBack').addEventListener('click', () => { currentMatchId = null; showView('library'); setTab('ma'); });
+  document.getElementById('maPdf').addEventListener('click', () => exportMatchPdf());
+
+  function setPlayed(m, pid, k, val){
+    if(!m.played[pid]) m.played[pid] = Array.from({ length: nSets(m) }, () => false);
+    m.played[pid][k] = val;
+    if(!val){ const g = m.grids[k]; const j = g.indexOf(pid); if(j >= 0) g[j] = null; }
+  }
+  function toggleSheet(m, pid){
+    const i = m.sheet.indexOf(pid);
+    if(i >= 0){
+      m.sheet.splice(i, 1);
+      delete m.played[pid];
+      m.grids.forEach(g => { const j = g.indexOf(pid); if(j >= 0) g[j] = null; });
+    } else {
+      if(m.sheet.length >= MAX_SHEET){ toast(MAX_SHEET + ' joueuses maximum sur la feuille'); return; }
+      m.sheet.push(pid);
+      const p = plCache.get(pid);
+      if(p) m.snap[pid] = { id: p.id, num: p.num, nom: p.nom, licence: p.licence, cat: p.cat, capitaine: p.capitaine };
+    }
+  }
+  function playerPoints(m, pid){
+    const arr = m.played[pid] || [];
+    return SET_POINTS[m.type].reduce((s, w, k) => s + (arr[k] ? w : 0), 0);
+  }
+
+  function renderMatch(){
+    const m = curMa();
+    if(!m) return;
+    updateMaTitle();
+    document.querySelectorAll('#maType button').forEach(b => b.classList.toggle('active', b.dataset.type === m.type));
+    const n = nSets(m), pts = SET_POINTS[m.type];
+
+    // --- Présentes / feuille ---
+    const pres = document.getElementById('maPresence');
+    pres.innerHTML = '';
+    const roster = sortedPlayers([...plCache.values()]);
+    // joueuses de la feuille retirées de l'effectif entre-temps
+    m.sheet.filter(pid => !plCache.has(pid)).forEach(pid => roster.push(pInfo(m, pid)));
+    roster.forEach(p => {
+      const on = m.sheet.includes(p.id);
+      const b = document.createElement('button');
+      b.className = 'pres-chip' + (on ? ' on' : '') + (p.cat === 'ancienne' ? ' anc' : '');
+      b.innerHTML = '<span class="pc-num"></span><span class="pc-nom"></span>';
+      b.querySelector('.pc-num').textContent = p.num || '–';
+      b.querySelector('.pc-nom').textContent = p.nom + (p.capitaine ? ' (C)' : '');
+      b.addEventListener('click', () => { toggleSheet(m, p.id); putMatch(m); renderMatch(); });
+      pres.appendChild(b);
+    });
+    document.getElementById('maSheetCount').textContent = m.sheet.length + ' / ' + MAX_SHEET + ' sur la feuille';
+    document.getElementById('maAuto').style.display = m.type === 'reserve' ? '' : 'none';
+
+    // --- Tableau S1..Sn ---
+    const tbl = document.getElementById('maTable');
+    tbl.innerHTML = '';
+    const sheetPlayers = sortedPlayers(m.sheet.map(pid => pInfo(m, pid)));
+    const head = document.createElement('div');
+    head.className = 'mt-row mt-head';
+    head.style.gridTemplateColumns = gridCols(n);
+    head.appendChild(cell('N°')); head.appendChild(cell('Joueuse'));
+    for(let k = 0; k < n; k++) head.appendChild(cell('S' + (k + 1) + ' · ' + pts[k]));
+    head.appendChild(cell('Temps'));
+    tbl.appendChild(head);
+    const maxPts = Math.max(1, ...sheetPlayers.map(p => playerPoints(m, p.id)));
+    sheetPlayers.forEach(p => {
+      const row = document.createElement('div');
+      row.className = 'mt-row';
+      row.style.gridTemplateColumns = gridCols(n);
+      row.appendChild(cell(p.num || '–', 'mt-num'));
+      const nm = cell(p.nom + (p.capitaine ? ' (C)' : ''), 'mt-nom');
+      if(p.cat === 'ancienne'){ const t = document.createElement('span'); t.className = 'mt-anc'; t.textContent = 'anc.'; nm.appendChild(t); }
+      row.appendChild(nm);
+      for(let k = 0; k < n; k++){
+        const on = !!(m.played[p.id] && m.played[p.id][k]);
+        const c = document.createElement('button');
+        c.className = 'mt-box' + (on ? ' on' : '');
+        c.textContent = on ? '✓' : '';
+        c.setAttribute('aria-label', 'Set ' + (k + 1));
+        c.addEventListener('click', () => { setPlayed(m, p.id, k, !on); putMatch(m); renderMatch(); });
+        row.appendChild(c);
+      }
+      const tp = playerPoints(m, p.id);
+      const bar = cell('', 'mt-time');
+      bar.innerHTML = '<span class="bar"><i></i></span><b></b>';
+      bar.querySelector('i').style.width = Math.round(100 * tp / maxPts) + '%';
+      bar.querySelector('b').textContent = tp + ' pts';
+      row.appendChild(bar);
+      tbl.appendChild(row);
+    });
+    // bilan par set
+    const foot = document.createElement('div');
+    foot.className = 'mt-row mt-foot';
+    foot.style.gridTemplateColumns = gridCols(n);
+    foot.appendChild(cell('')); foot.appendChild(cell('Par set'));
+    for(let k = 0; k < n; k++){
+      const ids = m.sheet.filter(pid => m.played[pid] && m.played[pid][k]);
+      const anc = ids.filter(pid => pInfo(m, pid).cat === 'ancienne').length;
+      const c = cell('', 'mt-sum');
+      const okCount = m.type === 'reserve' ? ids.length === 6 : ids.length >= 6;
+      const okAnc = m.type !== 'reserve' || anc >= 2;
+      c.innerHTML = '<span></span><small></small>';
+      c.querySelector('span').textContent = ids.length + ' j.';
+      c.querySelector('span').className = okCount ? 'ok' : 'ko';
+      c.querySelector('small').textContent = anc + ' anc.';
+      c.querySelector('small').className = okAnc ? 'ok' : 'ko';
+      foot.appendChild(c);
+    }
+    foot.appendChild(cell(''));
+    tbl.appendChild(foot);
+    document.getElementById('maTableEmpty').style.display = m.sheet.length ? 'none' : 'block';
+
+    // --- Grilles de rotation ---
+    const grids = document.getElementById('maGrids');
+    grids.innerHTML = '';
+    for(let k = 0; k < n; k++){
+      const wrap = document.createElement('div');
+      wrap.className = 'rot';
+      const t = document.createElement('div');
+      t.className = 'rot-title';
+      t.textContent = 'Set ' + (k + 1) + ' · ' + pts[k] + ' pts';
+      wrap.appendChild(t);
+      const g = document.createElement('div');
+      g.className = 'rot-grid';
+      GRID_ORDER.forEach(j => {
+        const pid = m.grids[k][j];
+        const c = document.createElement('button');
+        c.className = 'rot-cell' + (j === 2 ? ' setter' : '') + (j === 0 ? ' server' : '') + (pid ? ' filled' : '');
+        const pos = document.createElement('span'); pos.className = 'rc-pos'; pos.textContent = POS[j]; c.appendChild(pos);
+        if(pid){
+          const p = pInfo(m, pid);
+          const nb = document.createElement('span'); nb.className = 'rc-num'; nb.textContent = p.num || '–'; c.appendChild(nb);
+          const nm = document.createElement('span'); nm.className = 'rc-nom'; nm.textContent = p.nom; c.appendChild(nm);
+        }
+        c.addEventListener('click', () => pickForCell(k, j));
+        g.appendChild(c);
+      });
+      wrap.appendChild(g);
+      const s = document.createElement('div');
+      s.className = 'rot-serve';
+      s.textContent = 'service ▲ I · passeuse en III';
+      wrap.appendChild(s);
+      grids.appendChild(wrap);
+    }
+  }
+  function gridCols(n){ return '44px minmax(110px, 1fr) ' + 'repeat(' + n + ', 62px) 120px'; }
+  function cell(text, cls){ const d = document.createElement('div'); d.className = 'mt-cell' + (cls ? ' ' + cls : ''); if(text) d.textContent = text; return d; }
+
+  function pickForCell(k, j){
+    const m = curMa();
+    if(!m) return;
+    if(!m.sheet.length){ toast('Coche d\'abord les joueuses présentes'); return; }
+    const inSet = sortedPlayers(m.sheet.filter(pid => m.played[pid] && m.played[pid][k]).map(pid => pInfo(m, pid)));
+    const others = sortedPlayers(m.sheet.filter(pid => !(m.played[pid] && m.played[pid][k])).map(pid => pInfo(m, pid)));
+    const place = (pid) => {
+      const g = m.grids[k];
+      const prev = g.indexOf(pid);
+      if(prev >= 0) g[prev] = g[j];      // échange si elle était déjà placée
+      g[j] = pid;
+      setPlayed(m, pid, k, true);
+      putMatch(m); renderMatch();
+    };
+    const items = inSet.map(p => [pLabel(p) + (m.grids[k].includes(p.id) ? '  (déjà placée)' : ''), () => place(p.id)]);
+    others.forEach(p => items.push([pLabel(p) + '  — pas encore dans ce set', () => place(p.id)]));
+    if(m.grids[k][j]) items.push(['Vider la case', () => { m.grids[k][j] = null; putMatch(m); renderMatch(); }, true]);
+    actionSheet('Set ' + (k + 1) + ' — poste ' + POS[j] + (j === 2 ? ' (passeuse)' : j === 0 ? ' (service)' : ''), items);
+  }
+
+  // ============================================================
+  //  RÉPARTITION AUTOMATIQUE — RÉSERVE
+  //  3 sets (25, 25, 15), 6 joueuses par set, au moins 2 anciennes par set,
+  //  temps de jeu équilibré en points, priorité aux nouvelles en cas d'écart.
+  // ============================================================
+  function proposeReserve(players, avoidSig){
+    const W = SET_POINTS.reserve, S = W.length;
+    const anc = new Set(players.filter(p => p.cat === 'ancienne').map(p => p.id));
+    const ids = players.map(p => p.id);
+    const total = W.reduce((a, b) => a + b, 0) * 6;
+    const mean = total / ids.length;
+    const sig = (sets) => sets.map(s => s.slice().sort().join(',')).join('|');
+    let best = null, bestScore = Infinity;
+    for(let it = 0; it < 600; it++){
+      const pts = Object.fromEntries(ids.map(id => [id, 0]));
+      const noise = Object.fromEntries(ids.map(id => [id, Math.random()]));
+      const order = [...Array(S).keys()].sort(() => Math.random() - 0.5);
+      const sets = Array.from({ length: S }, () => []);
+      for(const k of order){
+        // les moins servies d'abord ; à égalité, les nouvelles, puis au hasard
+        const rank = (a, b) => (pts[a] - pts[b]) || ((anc.has(a) ? 1 : 0) - (anc.has(b) ? 1 : 0)) || (noise[a] - noise[b]);
+        const chosen = [];
+        const needAnc = Math.min(2, anc.size);
+        [...anc].sort(rank).slice(0, needAnc).forEach(id => chosen.push(id));
+        ids.filter(id => !chosen.includes(id)).sort(rank).slice(0, 6 - chosen.length).forEach(id => chosen.push(id));
+        chosen.forEach(id => { pts[id] += W[k]; noise[id] = Math.random(); });
+        sets[k] = chosen;
+      }
+      let score = ids.reduce((s, id) => s + (pts[id] - mean) ** 2, 0);
+      ids.forEach(id => { if(!pts[id]) score += 5000; });                       // toutes jouent
+      sets.forEach(s => { const a = s.filter(id => anc.has(id)).length; if(a < Math.min(2, anc.size)) score += 10000; });
+      // priorité aux nouvelles : pénalise une ancienne qui joue plus qu'une nouvelle
+      ids.filter(id => anc.has(id)).forEach(a => ids.filter(id => !anc.has(id)).forEach(nw => { if(pts[a] > pts[nw]) score += (pts[a] - pts[nw]) * 0.8; }));
+      if(avoidSig && sig(sets) === avoidSig) score += 1e6;
+      if(score < bestScore){ bestScore = score; best = sets; }
+    }
+    return { sets: best, sig: sig(best) };
+  }
+  let lastReserveSig = null;
+  document.getElementById('maAuto').addEventListener('click', async () => {
+    const m = curMa();
+    if(!m) return;
+    const players = m.sheet.map(pid => pInfo(m, pid));
+    if(players.length < 6){ toast('Il faut au moins 6 joueuses sur la feuille'); return; }
+    const hasData = Object.values(m.played).some(a => a.some(Boolean));
+    if(hasData && !lastReserveSig){
+      const ok = await openModal({ title: 'Nouvelle répartition', message: 'Les sets déjà cochés seront remplacés par la nouvelle proposition. Les joueuses placées dans les grilles y restent si elles jouent toujours ce set.', confirmLabel: 'Répartir' });
+      if(!ok) return;
+    }
+    const { sets, sig } = proposeReserve(players, lastReserveSig);
+    lastReserveSig = sig;
+    m.sheet.forEach(pid => { for(let k = 0; k < 3; k++) setPlayed(m, pid, k, sets[k].includes(pid)); });
+    await putMatch(m);
+    renderMatch();
+    const anc = players.filter(p => p.cat === 'ancienne').length;
+    toast(anc < 2 ? 'Répartition faite — moins de 2 anciennes sur la feuille' : 'Répartition proposée — touche à nouveau pour une autre');
+  });
+
+  // ============================================================
+  //  FEUILLE DE MATCH — PDF paysage noir et blanc
+  // ============================================================
+  async function exportMatchPdf(id){
+    const m = maCache.get(id || currentMatchId);
+    if(!m) return;
+    if(!m.sheet.length){ toast('Coche d\'abord les joueuses sur la feuille'); return; }
+    try{
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'landscape', compress: true });
+      const PW = 297, M = 10;
+      const n = nSets(m), pts = SET_POINTS[m.type];
+      const grey = () => doc.setTextColor(85, 85, 85), black = () => doc.setTextColor(0, 0, 0);
+      // En-tête
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(17); black();
+      doc.text('FEUILLE DE MATCH', M, M + 6);
+      doc.setFontSize(11);
+      doc.text(pdfText(formatDate(m.date, true)), PW - M, M + 4, { align: 'right' });
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5); grey();
+      const sub = (m.type === 'reserve' ? 'Réserve' : 'Première') + ' — ' + n + ' sets (' + pts.join(' · ') + ')' + (m.adversaire ? '   ·   Contre ' + m.adversaire : '');
+      doc.text(pdfText(sub), M, M + 11.5);
+      black();
+      doc.setLineWidth(0.8); doc.line(M, M + 14.5, PW - M, M + 14.5);
+
+      // Tableau des joueuses
+      const players = sortedPlayers(m.sheet.map(pid => pInfo(m, pid)));
+      const cols = [{ t: 'N°', w: 10 }, { t: 'Joueuse', w: 38 }, { t: 'Licence', w: 26 }];
+      for(let k = 0; k < n; k++) cols.push({ t: 'S' + (k + 1), w: 8.5, set: k });
+      const tw = cols.reduce((s, c) => s + c.w, 0);
+      let y = M + 20;
+      const rh = 7.2;
+      doc.setFillColor(235, 235, 235); doc.rect(M, y, tw, rh, 'F');
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5);
+      let x = M;
+      cols.forEach(c => { doc.text(c.t, c.set !== undefined ? x + c.w / 2 : x + 1.8, y + 4.8, c.set !== undefined ? { align: 'center' } : {}); x += c.w; });
+      const rows = players.concat([null, null]);
+      doc.setLineWidth(0.25); doc.setDrawColor(0);
+      rows.forEach((p, r) => {
+        const ry = y + rh * (r + 1);
+        x = M;
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5);
+        cols.forEach((c, ci) => {
+          if(p){
+            if(ci === 0){ doc.setFont('helvetica', 'bold'); doc.text(pdfText(p.num), x + c.w / 2, ry + 4.8, { align: 'center' }); doc.setFont('helvetica', 'normal'); }
+            if(ci === 1) doc.text(pdfText(p.nom + (p.capitaine ? ' (C)' : '')), x + 1.8, ry + 4.8);
+            if(ci === 2){ doc.setFontSize(8.5); doc.text(pdfText(p.licence), x + 1.8, ry + 4.8); doc.setFontSize(9.5); }
+          }
+          if(c.set !== undefined){
+            const bx = x + c.w / 2 - 2.2, by = ry + 1.4;
+            doc.setLineWidth(0.3); doc.rect(bx, by, 4.4, 4.4);
+            if(p && m.played[p.id] && m.played[p.id][c.set]){
+              doc.setLineWidth(0.6);
+              doc.line(bx + 0.8, by + 2.3, bx + 1.9, by + 3.5); doc.line(bx + 1.9, by + 3.5, bx + 3.8, by + 0.8);
+            }
+            doc.setLineWidth(0.25);
+          }
+          x += c.w;
+        });
+        doc.line(M, ry + rh, M + tw, ry + rh);
+      });
+      // cadre + séparations verticales
+      const th = rh * (rows.length + 1);
+      doc.setLineWidth(0.4); doc.rect(M, y, tw, th);
+      doc.setLineWidth(0.25);
+      x = M; cols.slice(0, -1).forEach(c => { x += c.w; doc.line(x, y, x, y + th); });
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); grey();
+      doc.text('Les cases cochées = sets prévus. Les entrées en jeu se notent à la main.', M, y + th + 4.5);
+      black();
+
+      // Grilles de rotation
+      const gx0 = M + tw + 10, gw = PW - M - gx0;
+      const perRow = 3, gap = 6;
+      const cw = (gw - gap * (perRow - 1)) / perRow / 3, ch = 13;
+      for(let k = 0; k < n; k++){
+        const col = k % perRow, row = Math.floor(k / perRow);
+        const gx = gx0 + col * (cw * 3 + gap);
+        const gy = M + 20 + row * (ch * 2 + 34);
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(10); black();
+        doc.text('SET ' + (k + 1), gx, gy + 3.5);
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(8); grey();
+        doc.text(pts[k] + ' pts', gx + cw * 3, gy + 3.5, { align: 'right' }); black();
+        const top = gy + 6;
+        GRID_ORDER.forEach((j, idx) => {
+          const cx = gx + (idx % 3) * cw, cy = top + Math.floor(idx / 3) * ch;
+          doc.setLineWidth(j === 2 ? 0.9 : 0.35);
+          doc.rect(cx, cy, cw, ch);
+          doc.setFont('helvetica', 'bold'); doc.setFontSize(6.5); grey();
+          doc.text(POS[j], cx + 1.4, cy + 3);
+          black();
+          const pid = m.grids[k][j];
+          if(pid){
+            const p = pInfo(m, pid);
+            doc.setFont('helvetica', 'bold'); doc.setFontSize(11);
+            doc.text(pdfText(p.num || ''), cx + cw / 2, cy + 6.8, { align: 'center' });
+            doc.setFont('helvetica', 'normal'); doc.setFontSize(7);
+            doc.text(doc.splitTextToSize(pdfText(p.nom), cw - 2)[0], cx + cw / 2, cy + 10.6, { align: 'center' });
+          }
+        });
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); grey();
+        doc.text('service  I', gx + cw * 3, top + ch * 2 + 4, { align: 'right' });
+        doc.text('passeuse en III', gx, top + ch * 2 + 4);
+        // joueuses prévues dans le set (utile quand la grille n'est pas remplie)
+        const inSet = sortedPlayers(m.sheet.filter(pid => m.played[pid] && m.played[pid][k]).map(pid => pInfo(m, pid)));
+        if(inSet.length){
+          doc.setFontSize(7.5); black();
+          const list = inSet.map(p => (p.num ? p.num + ' ' : '') + p.nom).join(', ');
+          doc.text(doc.splitTextToSize(pdfText('Prévues : ' + list), cw * 3).slice(0, 3), gx, top + ch * 2 + 8.5);
+        }
+        black();
+      }
+      const blob = doc.output('blob');
+      deliverFile(blob, 'Feuille_match_' + m.date + '_' + m.type + '.pdf', 'PDF prêt');
+    }catch(err){ toast('Impossible de créer le PDF'); }
+  }
+
   // ---------- Init ----------
   buildToolbar();
   phases = [ newPhase(1) ]; curPhase = 0; curEvo = 0;
@@ -3358,6 +4094,8 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
     await Store.open();
     try{ (await Store.all()).forEach(r => libCache.set(r.id, r)); }catch(err){}
     try{ (await Store.all('sessions')).forEach(r => seCache.set(r.id, r)); }catch(err){}
+    try{ (await Store.all('players')).forEach(r => plCache.set(r.id, r)); }catch(err){}
+    try{ (await Store.all('matches')).forEach(r => maCache.set(r.id, r)); }catch(err){}
     await migrateLegacyDraft();
     renderLibrary();
     if(!Store.persistent) toast("Stockage indisponible : la bibliothèque ne sera pas conservée après fermeture");
