@@ -188,22 +188,21 @@
   .big-rot{ font-family:'Oswald',sans-serif; font-size:20px; font-weight:600; min-width:150px; text-align:center; color:var(--gold); }
   .big-close{ font-size:22px; }
   .big-court-wrap{ flex:1; display:flex; align-items:center; justify-content:center; min-height:0; padding-top:14px; }
-  .big-court{ position:relative; width:min(100%, calc((100vh - 150px) * 1.25)); aspect-ratio: 5 / 4; background:var(--court-fill); border:4px solid var(--court-line); border-radius:6px;
-    display:grid; grid-template-columns:repeat(3, 1fr); grid-template-rows: 1fr 1fr; }
-  .big-court::before{ content:'FILET'; position:absolute; top:-4px; left:-14px; right:-14px; height:10px; background:var(--gold); border-radius:5px; transform:translateY(-100%);
-    font-family:'Oswald',sans-serif; font-size:0; }
-  .big-court::after{ content:''; position:absolute; left:0; right:0; top:50%; border-top:3px solid var(--court-line); opacity:.55; }
-  .big-cell{ position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1vmin; z-index:1; }
-  .big-pos{ position:absolute; top:1.6vmin; left:2vmin; font-family:'Oswald',sans-serif; font-weight:600; font-size:3.2vmin; color:#A9C3CF; }
-  .big-token{ width:17vmin; height:17vmin; border-radius:50%; background:var(--team-a); border:0.7vmin solid #0E141B; display:flex; align-items:center; justify-content:center;
-    font-family:'Oswald',sans-serif; font-weight:600; font-size:8.5vmin; color:#0E141B; box-shadow:0 1vmin 2.5vmin rgba(0,0,0,.45); }
-  .big-cell.setter .big-token{ background:var(--gold); box-shadow:0 0 0 1vmin rgba(227,169,57,.35), 0 1vmin 2.5vmin rgba(0,0,0,.45); }
-  .big-cell.empty .big-token{ background:transparent; border:0.5vmin dashed #6E8A99; color:#6E8A99; font-size:5vmin; box-shadow:none; }
-  .big-name{ font-family:'Oswald',sans-serif; font-weight:600; font-size:5vmin; text-transform:uppercase; letter-spacing:.02em; line-height:1; text-shadow:0 2px 6px rgba(0,0,0,.4); }
-  .big-tag{ font-size:2.4vmin; font-weight:700; text-transform:uppercase; letter-spacing:.1em; padding:.5vmin 1.6vmin; border-radius:999px; background:rgba(0,0,0,.35); }
-  .big-cell.setter .big-tag{ color:var(--gold); }
-  .big-cell.server .big-tag{ color:#fff; }
-  .big-empty-msg{ position:absolute; inset:auto 0 3vmin 0; text-align:center; font-size:2.6vmin; color:#D6E2E8; z-index:2; padding:0 4vmin; }
+  /* Même graphisme que la feuille de rotation de match : 6 cases noir sur blanc, en-tête avec le poste */
+  .big-court{ position:relative; background:#fff; color:#000; border:0.5vmin solid #000; border-radius:1vmin;
+    width:min(100%, calc((100vh - 150px) * 1.18)); aspect-ratio: 1.18 / 1; padding:4.5vmin 4.5vmin 2vmin;
+    display:grid; grid-template-columns:repeat(3, 1fr); grid-template-rows: 1fr 1fr; column-gap:4.5vmin; row-gap:3.5vmin; }
+  .big-cell{ display:flex; flex-direction:column; min-height:0; }
+  .big-box{ flex:1; display:flex; flex-direction:column; border:0.45vmin solid #000; min-height:0; }
+  .big-cell.server .big-box{ border-width:1.1vmin; }
+  .big-pos{ flex:0 0 auto; text-align:center; font-family:Arial, Helvetica, sans-serif; font-weight:700; font-size:5.4vmin; line-height:1;
+    padding:1.6vmin 0 1.4vmin; border-bottom:0.45vmin solid #000; }
+  .big-body{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.8vmin; min-height:0; }
+  .big-num{ font-family:Arial, Helvetica, sans-serif; font-weight:700; font-size:11vmin; line-height:1; }
+  .big-name{ font-family:Arial, Helvetica, sans-serif; font-weight:700; font-size:3.8vmin; line-height:1.05; text-align:center; padding:0 1vmin;
+    max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .big-service{ height:5.2vmin; display:flex; align-items:center; justify-content:flex-end; font-family:Arial, Helvetica, sans-serif; font-size:3.6vmin; padding-right:1vmin; }
+  .big-empty-msg{ position:absolute; left:0; right:0; bottom:-6vmin; text-align:center; font-size:2.6vmin; color:#D6E2E8; padding:0 4vmin; }
   /* ---------- Sélection d'exercices ---------- */
   .modal-card.picker{ max-width:640px; max-height:88vh; display:flex; flex-direction:column; }
   .modal-card.picker .search{ flex:none; margin-bottom:6px; }
@@ -378,7 +377,7 @@
     <div class="lib-grid" id="seGrid" style="display:none"></div>
     <div class="lib-grid" id="maGrid" style="display:none"></div>
     <div class="lib-empty" id="libEmpty" style="display:none"></div>
-    <div class="app-version" id="appVersion">Version 06/12 · grand écran</div>
+    <div class="app-version" id="appVersion">Version 06/12 · grand écran (feuille)</div>
   </div>
 </div>
 
@@ -3993,15 +3992,20 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
     bigCourt.innerHTML = '';
     GRID_ORDER.forEach(j => {
       const pid = g[(j + big.rot) % 6];
-      const c = document.createElement('div');
-      c.className = 'big-cell' + (j === 2 ? ' setter' : '') + (j === 0 ? ' server' : '') + (pid ? '' : ' empty');
-      const pos = document.createElement('div'); pos.className = 'big-pos'; pos.textContent = POS[j]; c.appendChild(pos);
-      const tok = document.createElement('div'); tok.className = 'big-token';
       const p = pid ? pInfo(m, pid) : null;
-      tok.textContent = p ? (p.num || '•') : '?';
-      c.appendChild(tok);
-      if(p){ const nm = document.createElement('div'); nm.className = 'big-name'; nm.textContent = p.nom; c.appendChild(nm); }
-      if(j === 2 || j === 0){ const t = document.createElement('div'); t.className = 'big-tag'; t.textContent = j === 2 ? 'Passeuse' : 'Service'; c.appendChild(t); }
+      const c = document.createElement('div');
+      c.className = 'big-cell' + (j === 0 ? ' server' : '');
+      const box = document.createElement('div'); box.className = 'big-box';
+      const pos = document.createElement('div'); pos.className = 'big-pos'; pos.textContent = POS[j]; box.appendChild(pos);
+      const body = document.createElement('div'); body.className = 'big-body';
+      if(p){
+        const nb = document.createElement('div'); nb.className = 'big-num'; nb.textContent = p.num || ''; body.appendChild(nb);
+        const nm = document.createElement('div'); nm.className = 'big-name'; nm.textContent = p.nom; body.appendChild(nm);
+      }
+      box.appendChild(body);
+      c.appendChild(box);
+      const sv = document.createElement('div'); sv.className = 'big-service'; sv.textContent = j === 0 ? 'Service' : '';
+      c.appendChild(sv);
       bigCourt.appendChild(c);
     });
     if(!g.some(Boolean)){
