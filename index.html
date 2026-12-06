@@ -289,44 +289,54 @@
   .big-rot{ font-size:17px; font-weight:600; min-width:150px; text-align:center; color:var(--tint); font-variant-numeric:tabular-nums; }
   .big-close{ font-size:20px; color:var(--label-2); }
   .big-court-wrap{ flex:1; display:flex; align-items:center; justify-content:center; gap:16px; min-height:0; padding-top:14px; }
-  .big-court{ position:relative; background:#fff; color:#000; border:0.5vmin solid #000; border-radius:1vmin; box-shadow:var(--shadow);
-    width:min(calc(100% - 2 * (var(--score-w) + 16px)), calc((100vh - 190px) * 1.18)); aspect-ratio: 1.18 / 1; flex-shrink:0; padding:4.5vmin 4.5vmin 2vmin;
-    display:grid; grid-template-columns:repeat(3, 1fr); grid-template-rows: 1fr 1fr; column-gap:4.5vmin; row-gap:3.5vmin; }
+  .big-court{ --u:1vmin; position:relative; background:#fff; color:#000; border:calc(0.5 * var(--u)) solid #000; border-radius:calc(1 * var(--u)); box-shadow:var(--shadow);
+    width:min(100%, calc((100vh - 170px) * 1.18)); aspect-ratio: 1.18 / 1; flex-shrink:0; padding:calc(4.5 * var(--u)) calc(4.5 * var(--u)) calc(2 * var(--u));
+    display:grid; grid-template-columns:repeat(3, 1fr); grid-template-rows: 1fr 1fr; column-gap:calc(4.5 * var(--u)); row-gap:calc(3.5 * var(--u)); }
   .big-cell{ display:flex; flex-direction:column; min-height:0; background:none; border:0; padding:0; color:inherit; cursor:pointer; font:inherit; text-align:inherit; }
-  .big-box{ flex:1; display:flex; flex-direction:column; border:0.45vmin solid #000; min-height:0; }
-  .big-cell.server .big-box{ border-width:1.1vmin; }
+  .big-box{ flex:1; display:flex; flex-direction:column; border:calc(0.45 * var(--u)) solid #000; min-height:0; }
+  .big-cell.server .big-box{ border-width:calc(1.1 * var(--u)); }
   .big-cell:active .big-box{ background:#F2F2F7; }
-  .big-pos{ flex:0 0 auto; text-align:center; font-family:Arial, Helvetica, sans-serif; font-weight:700; font-size:5.4vmin; line-height:1; padding:1.6vmin 0 1.4vmin; border-bottom:0.45vmin solid #000; }
-  .big-body{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.8vmin; min-height:0; }
-  .big-num{ font-family:Arial, Helvetica, sans-serif; font-weight:700; font-size:11vmin; line-height:1; }
-  .big-name{ font-family:Arial, Helvetica, sans-serif; font-weight:700; font-size:3.8vmin; line-height:1.05; text-align:center; padding:0 1vmin; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .big-service{ height:5.2vmin; display:flex; align-items:center; justify-content:flex-end; font-family:Arial, Helvetica, sans-serif; font-size:3.6vmin; padding-right:1vmin; }
+  .big-pos{ flex:0 0 auto; text-align:center; font-family:Arial, Helvetica, sans-serif; font-weight:700; font-size:calc(5.4 * var(--u)); line-height:1; padding:calc(1.6 * var(--u)) 0 calc(1.4 * var(--u)); border-bottom:calc(0.45 * var(--u)) solid #000; }
+  .big-body{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:calc(.8 * var(--u)); min-height:0; }
+  .big-num{ font-family:Arial, Helvetica, sans-serif; font-weight:700; font-size:calc(11 * var(--u)); line-height:1; }
+  .big-name{ font-family:Arial, Helvetica, sans-serif; font-weight:700; font-size:calc(3.8 * var(--u)); line-height:1.05; text-align:center; padding:0 calc(1 * var(--u)); max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .big-service{ height:calc(5.2 * var(--u)); display:flex; align-items:center; justify-content:flex-end; font-family:Arial, Helvetica, sans-serif; font-size:calc(3.6 * var(--u)); padding-right:calc(1 * var(--u)); }
   .big-bottom{ flex-shrink:0; display:flex; align-items:center; justify-content:center; gap:16px; padding-top:12px; min-height:44px; }
   .big-info{ text-align:center; font-size:15px; color:var(--label-2); }
   .big-info b{ color:var(--label); font-weight:600; }
   .big-undo{ height:36px; padding:0 16px; border-radius:18px; border:0; background:var(--fill); color:var(--tint); font:inherit; font-size:15px; font-weight:500; cursor:pointer; flex-shrink:0; }
   .big-undo:active{ background:var(--fill-2); }
   .big-undo[hidden]{ display:none; }
-  /* Compteur de points : un grand bouton de chaque côté du terrain */
-  .big-view{ --score-w: clamp(150px, 15vw, 210px); }
-  .big-score{ width:var(--score-w); flex-shrink:0; min-height:min(58vh, 440px);
-    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
-    border:0; border-radius:22px; background:var(--surface); box-shadow:var(--shadow); color:var(--label); cursor:pointer; font:inherit; padding:18px 10px;
+  /* Deux affichages : « Rotation » (grille seule, en très grand, pour les joueuses)
+     et « Match » (grille réduite au centre, deux très grands boutons de score) */
+  .big-mode{ margin-left:auto; }
+  .big-mode button{ min-width:96px; }
+  .big-view.mode-rot .big-score, .big-view.mode-rot .big-undo{ display:none !important; }
+  .big-score{ flex:1 1 0; min-width:0; align-self:stretch; min-height:0;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px;
+    border:0; border-radius:28px; background:var(--surface); box-shadow:var(--shadow); color:var(--label); cursor:pointer; font:inherit; padding:18px 12px;
     -webkit-user-select:none; user-select:none; touch-action:manipulation; transition:transform .08s ease; }
-  .big-score:active{ transform:scale(.97); background:var(--surface-elev); }
-  .bs-team{ font-size:17px; font-weight:600; color:var(--label-2); max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .bs-num{ font-family:var(--font-round); font-weight:700; font-size:clamp(64px, 10vmin, 120px); line-height:1; font-variant-numeric:tabular-nums; }
+  .big-score:active{ transform:scale(.985); background:var(--surface-elev); }
+  .bs-team{ font-size:24px; font-weight:600; color:var(--label-2); max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .bs-num{ font-family:var(--font-round); font-weight:700; font-size:clamp(110px, 24vmin, 280px); line-height:.9; font-variant-numeric:tabular-nums; }
   .big-score.us .bs-num{ color:var(--tint); }
   .big-score.won .bs-num{ color:var(--ok); }
-  .bs-serve{ height:26px; display:flex; align-items:center; gap:6px; font-size:14px; font-weight:600; color:var(--label); }
-  .bs-serve svg{ width:20px; height:20px; }
-  .bs-add{ font-size:13px; color:var(--label-3); }
+  .bs-serve{ height:34px; display:flex; align-items:center; gap:8px; font-size:19px; font-weight:600; color:var(--label); }
+  .bs-serve svg{ width:26px; height:26px; }
+  .bs-add{ font-size:16px; color:var(--label-3); }
+  .big-view.mode-match .big-court-wrap{ align-items:stretch; }
+  .big-view.mode-match .big-court{ --u:.5vmin; align-self:center; width:min(34vw, calc((100vh - 190px) * 1.18)); }
+  .big-view.mode-match .big-undo{ height:44px; padding:0 22px; border-radius:22px; font-size:17px; }
   @media (orientation: portrait){
-    .big-court-wrap{ flex-wrap:wrap; align-content:center; }
-    .big-court{ width:min(100%, calc((100vh - 400px) * 1.18)); order:0; }
-    .big-score{ order:1; width:calc(50% - 8px); max-width:320px; min-height:0; flex-direction:row; flex-wrap:wrap; gap:4px 14px; padding:14px; }
-    .bs-num{ font-size:64px; }
-    .bs-add{ width:100%; text-align:center; }
+    .big-view.mode-match .big-court-wrap{ display:grid; grid-template-columns:1fr 1fr; grid-template-rows:auto minmax(0, 1fr); }
+    .big-view.mode-match .big-court{ grid-column:1 / -1; justify-self:center; width:min(72%, calc((100vh - 620px) * 1.18)); --u:.75vmin; }
+    .big-view.mode-match .big-score{ grid-row:2; }
+    .bs-num{ font-size:clamp(100px, 22vmin, 200px); }
+    .big-top{ gap:10px; flex-wrap:nowrap; }
+    .big-nav{ gap:6px; }
+    .big-title{ min-width:104px; }
+    .big-rot{ min-width:0; }
+    .big-mode button{ min-width:74px; }
   }
 
   /* ---------- Sélection d'exercices ---------- */
@@ -358,6 +368,7 @@
     -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px); color:#fff; font-size:15px; font-weight:500; padding:11px 18px; border-radius:999px; opacity:0; pointer-events:none;
     transition:opacity .2s, transform .2s; z-index:95; max-width:90vw; text-align:center; box-shadow:0 8px 24px rgba(0,0,0,.2); }
   .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+  .toast.top{ bottom:auto; top:calc(78px + var(--top-inset)); }
 
   /* ---------- Éditeur ---------- */
   .tabrow{ display:flex; gap:6px; align-items:center; padding:8px 14px; background:var(--bg); overflow-x:auto; flex-shrink:0; }
@@ -456,7 +467,7 @@
     <div class="lib-grid" id="seGrid" style="display:none"></div>
     <div class="lib-grid" id="maGrid" style="display:none"></div>
     <div class="lib-empty" id="libEmpty" style="display:none"></div>
-    <div class="app-version" id="appVersion">Version 06/12 · compteur de points</div>
+    <div class="app-version" id="appVersion">Version 06/12 · affichages Rotation et Match</div>
   </div>
 </div>
 
@@ -586,7 +597,7 @@
 
 <div id="printSheet"></div>
 
-<div class="big-view" id="bigView" aria-hidden="true">
+<div class="big-view mode-match" id="bigView" aria-hidden="true">
   <div class="big-top">
     <div class="big-nav">
       <button class="big-btn" id="bigPrevSet" aria-label="Set précédent">‹</button>
@@ -598,6 +609,7 @@
       <div class="big-rot" id="bigRot">Rotation 1 / 6</div>
       <button class="big-btn" id="bigRotNext" aria-label="Rotation suivante">↻</button>
     </div>
+    <div class="pill-toggle big-mode" id="bigMode"><button data-mode="rot">Rotation</button><button data-mode="match">Match</button></div>
     <button class="big-btn big-close" id="bigClose" aria-label="Fermer">✕</button>
   </div>
   <div class="big-court-wrap">
@@ -2406,6 +2418,9 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
   let toastTimer = null;
   function toast(msg){
     toastEl.textContent = msg;
+    // en grand écran, le message s'affiche en haut pour ne pas cacher « Annuler le dernier point »
+    const bv = document.getElementById('bigView');
+    toastEl.classList.toggle('top', !!(bv && bv.classList.contains('show')));
     toastEl.classList.add('show');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800);
@@ -4088,12 +4103,22 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
   // ============================================================
   const bigView = document.getElementById('bigView');
   const bigCourt = document.getElementById('bigCourt');
-  const big = { set: 0 };
+  const big = { set: 0, mode: 'match' };
+  try{ const md = localStorage.getItem('volley-big-mode'); if(md === 'rot' || md === 'match') big.mode = md; }catch(e){}
+  function setBigMode(md){
+    big.mode = md;
+    try{ localStorage.setItem('volley-big-mode', md); }catch(e){}
+    bigView.classList.toggle('mode-rot', md === 'rot');
+    bigView.classList.toggle('mode-match', md === 'match');
+    document.querySelectorAll('#bigMode button').forEach(b => b.classList.toggle('active', b.dataset.mode === md));
+  }
+  document.querySelectorAll('#bigMode button').forEach(b => b.addEventListener('click', () => { setBigMode(b.dataset.mode); renderBig(); }));
   function lineup(m, k){ return (m.live && m.live[k]) || m.grids[k]; }
   function openBig(k){
     const m = curMa();
     if(!m) return;
     big.set = k || 0;
+    setBigMode(big.mode);
     bigView.classList.add('show');
     bigView.setAttribute('aria-hidden', 'false');
     renderBig();
@@ -4104,7 +4129,8 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
     if(!m) return closeBig();
     const k = big.set, n = nSets(m), pts = SET_POINTS[m.type], rot = m.rot[k] || 0;
     document.getElementById('bigSet').textContent = 'Set ' + (k + 1);
-    document.getElementById('bigPts').textContent = pts[k] + ' points';
+    const sc0 = setScore(m, k);
+    document.getElementById('bigPts').textContent = pts[k] + ' points' + (big.mode === 'rot' && sc0.n + sc0.a ? ' · ' + sc0.n + '–' + sc0.a : '');
     document.getElementById('bigRot').textContent = 'Rotation ' + (rot + 1) + ' sur 6';
     document.getElementById('bigPrevSet').disabled = k === 0;
     document.getElementById('bigNextSet').disabled = k === n - 1;
