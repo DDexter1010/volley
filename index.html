@@ -173,6 +173,37 @@
     .ro-row{ grid-template-columns: 60px 1fr 1fr; }
     .ma-form{ grid-template-columns: 1fr 1fr; }
   }
+  .rot-title{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .rot-big{ height:30px; font-size:12px; display:flex; align-items:center; gap:5px; }
+  /* ---------- Rotation en grand écran ---------- */
+  .big-view{ position:fixed; inset:0; z-index:80; background:#0B1117; display:none; flex-direction:column;
+    padding: calc(12px + var(--top-inset)) calc(16px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left)); }
+  .big-view.show{ display:flex; }
+  .big-top{ display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+  .big-nav{ display:flex; align-items:center; gap:10px; }
+  .big-btn{ width:54px; height:54px; border-radius:14px; border:1px solid #33465A; background:var(--bg-panel-2); color:var(--ink); font-size:26px; line-height:1; cursor:pointer; }
+  .big-btn:disabled{ opacity:.25; }
+  .big-title{ font-family:'Oswald',sans-serif; font-weight:600; font-size:34px; text-transform:uppercase; letter-spacing:.02em; min-width:190px; text-align:center; line-height:1; }
+  .big-title small{ display:block; font-family:'Barlow',sans-serif; font-size:14px; font-weight:600; color:var(--ink-dim); letter-spacing:.04em; margin-top:5px; }
+  .big-rot{ font-family:'Oswald',sans-serif; font-size:20px; font-weight:600; min-width:150px; text-align:center; color:var(--gold); }
+  .big-close{ font-size:22px; }
+  .big-court-wrap{ flex:1; display:flex; align-items:center; justify-content:center; min-height:0; padding-top:14px; }
+  .big-court{ position:relative; width:min(100%, calc((100vh - 150px) * 1.25)); aspect-ratio: 5 / 4; background:var(--court-fill); border:4px solid var(--court-line); border-radius:6px;
+    display:grid; grid-template-columns:repeat(3, 1fr); grid-template-rows: 1fr 1fr; }
+  .big-court::before{ content:'FILET'; position:absolute; top:-4px; left:-14px; right:-14px; height:10px; background:var(--gold); border-radius:5px; transform:translateY(-100%);
+    font-family:'Oswald',sans-serif; font-size:0; }
+  .big-court::after{ content:''; position:absolute; left:0; right:0; top:50%; border-top:3px solid var(--court-line); opacity:.55; }
+  .big-cell{ position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1vmin; z-index:1; }
+  .big-pos{ position:absolute; top:1.6vmin; left:2vmin; font-family:'Oswald',sans-serif; font-weight:600; font-size:3.2vmin; color:#A9C3CF; }
+  .big-token{ width:17vmin; height:17vmin; border-radius:50%; background:var(--team-a); border:0.7vmin solid #0E141B; display:flex; align-items:center; justify-content:center;
+    font-family:'Oswald',sans-serif; font-weight:600; font-size:8.5vmin; color:#0E141B; box-shadow:0 1vmin 2.5vmin rgba(0,0,0,.45); }
+  .big-cell.setter .big-token{ background:var(--gold); box-shadow:0 0 0 1vmin rgba(227,169,57,.35), 0 1vmin 2.5vmin rgba(0,0,0,.45); }
+  .big-cell.empty .big-token{ background:transparent; border:0.5vmin dashed #6E8A99; color:#6E8A99; font-size:5vmin; box-shadow:none; }
+  .big-name{ font-family:'Oswald',sans-serif; font-weight:600; font-size:5vmin; text-transform:uppercase; letter-spacing:.02em; line-height:1; text-shadow:0 2px 6px rgba(0,0,0,.4); }
+  .big-tag{ font-size:2.4vmin; font-weight:700; text-transform:uppercase; letter-spacing:.1em; padding:.5vmin 1.6vmin; border-radius:999px; background:rgba(0,0,0,.35); }
+  .big-cell.setter .big-tag{ color:var(--gold); }
+  .big-cell.server .big-tag{ color:#fff; }
+  .big-empty-msg{ position:absolute; inset:auto 0 3vmin 0; text-align:center; font-size:2.6vmin; color:#D6E2E8; z-index:2; padding:0 4vmin; }
   /* ---------- Sélection d'exercices ---------- */
   .modal-card.picker{ max-width:640px; max-height:88vh; display:flex; flex-direction:column; }
   .modal-card.picker .search{ flex:none; margin-bottom:6px; }
@@ -347,7 +378,7 @@
     <div class="lib-grid" id="seGrid" style="display:none"></div>
     <div class="lib-grid" id="maGrid" style="display:none"></div>
     <div class="lib-empty" id="libEmpty" style="display:none"></div>
-    <div class="app-version" id="appVersion">Version 06/12 · matchs</div>
+    <div class="app-version" id="appVersion">Version 06/12 · grand écran</div>
   </div>
 </div>
 
@@ -432,6 +463,7 @@
       <div class="title"><span id="maTitle">Match</span><small>Enregistré automatiquement</small></div>
     </div>
     <div class="header-right">
+      <button class="icon-btn" id="maBigBtn">Grand écran</button>
       <button class="icon-btn" id="maPdf">Feuille PDF</button>
     </div>
   </header>
@@ -474,6 +506,25 @@
 </div>
 
 <div id="printSheet"></div>
+
+<div class="big-view" id="bigView" aria-hidden="true">
+  <div class="big-top">
+    <div class="big-nav">
+      <button class="big-btn" id="bigPrevSet" aria-label="Set précédent">‹</button>
+      <div class="big-title"><span id="bigSet">Set 1</span><small id="bigPts"></small></div>
+      <button class="big-btn" id="bigNextSet" aria-label="Set suivant">›</button>
+    </div>
+    <div class="big-nav">
+      <button class="big-btn" id="bigRotBack" aria-label="Rotation précédente">↺</button>
+      <div class="big-rot" id="bigRot">Rotation 1 / 6</div>
+      <button class="big-btn" id="bigRotNext" aria-label="Rotation suivante">↻</button>
+    </div>
+    <button class="big-btn big-close" id="bigClose" aria-label="Fermer">✕</button>
+  </div>
+  <div class="big-court-wrap">
+    <div class="big-court" id="bigCourt"></div>
+  </div>
+</div>
 
 <div class="modal-overlay" id="sheetOverlay">
   <div class="modal-card">
@@ -3742,7 +3793,7 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
     await putMatch(m);
     renderMatch();
   }));
-  document.getElementById('maBack').addEventListener('click', () => { currentMatchId = null; showView('library'); setTab('ma'); });
+  document.getElementById('maBack').addEventListener('click', () => { closeBig(); currentMatchId = null; showView('library'); setTab('ma'); });
   document.getElementById('maPdf').addEventListener('click', () => exportMatchPdf());
 
   function setPlayed(m, pid, k, val){
@@ -3784,7 +3835,7 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
     roster.forEach(p => {
       const on = m.sheet.includes(p.id);
       const b = document.createElement('button');
-      b.className = 'pres-chip' + (on ? ' on' : '') + (p.cat === 'ancienne' ? ' anc' : '');
+      b.className = 'pres-chip' + (on ? ' on' : '');
       b.innerHTML = '<span class="pc-num"></span><span class="pc-nom"></span>';
       b.querySelector('.pc-num').textContent = p.num || '–';
       b.querySelector('.pc-nom').textContent = p.nom + (p.capitaine ? ' (C)' : '');
@@ -3811,9 +3862,7 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
       row.className = 'mt-row';
       row.style.gridTemplateColumns = gridCols(n);
       row.appendChild(cell(p.num || '–', 'mt-num'));
-      const nm = cell(p.nom + (p.capitaine ? ' (C)' : ''), 'mt-nom');
-      if(p.cat === 'ancienne'){ const t = document.createElement('span'); t.className = 'mt-anc'; t.textContent = 'anc.'; nm.appendChild(t); }
-      row.appendChild(nm);
+      row.appendChild(cell(p.nom + (p.capitaine ? ' (C)' : ''), 'mt-nom'));
       for(let k = 0; k < n; k++){
         const on = !!(m.played[p.id] && m.played[p.id][k]);
         const c = document.createElement('button');
@@ -3845,8 +3894,8 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
       c.innerHTML = '<span></span><small></small>';
       c.querySelector('span').textContent = ids.length + ' j.';
       c.querySelector('span').className = okCount ? 'ok' : 'ko';
-      c.querySelector('small').textContent = anc + ' anc.';
-      c.querySelector('small').className = okAnc ? 'ok' : 'ko';
+      c.querySelector('small').textContent = okAnc ? '' : 'moins de 2 anciennes';
+      c.querySelector('small').className = 'ko';
       foot.appendChild(c);
     }
     foot.appendChild(cell(''));
@@ -3861,7 +3910,13 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
       wrap.className = 'rot';
       const t = document.createElement('div');
       t.className = 'rot-title';
-      t.textContent = 'Set ' + (k + 1) + ' · ' + pts[k] + ' pts';
+      const tl = document.createElement('span');
+      tl.textContent = 'Set ' + (k + 1) + ' · ' + pts[k] + ' pts';
+      const big = document.createElement('button');
+      big.className = 'mini-btn rot-big';
+      big.innerHTML = '<svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1 5V1h4M9 1h4v4M13 9v4H9M5 13H1V9"/></svg> Grand écran';
+      big.addEventListener('click', () => openBig(k));
+      t.appendChild(tl); t.appendChild(big);
       wrap.appendChild(t);
       const g = document.createElement('div');
       g.className = 'rot-grid';
@@ -3908,6 +3963,67 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
     if(m.grids[k][j]) items.push(['Vider la case', () => { m.grids[k][j] = null; putMatch(m); renderMatch(); }, true]);
     actionSheet('Set ' + (k + 1) + ' — poste ' + POS[j] + (j === 2 ? ' (passeuse)' : j === 0 ? ' (service)' : ''), items);
   }
+
+  // ============================================================
+  //  GRAND ÉCRAN — une rotation en très grand, pour la montrer aux joueuses
+  //  Rotation horaire : la joueuse en II passe en I, III en II, etc.
+  // ============================================================
+  const bigView = document.getElementById('bigView');
+  const bigCourt = document.getElementById('bigCourt');
+  const big = { set: 0, rot: 0 };
+  function openBig(k){
+    const m = curMa();
+    if(!m) return;
+    big.set = k || 0; big.rot = 0;
+    bigView.classList.add('show');
+    bigView.setAttribute('aria-hidden', 'false');
+    renderBig();
+  }
+  function closeBig(){ bigView.classList.remove('show'); bigView.setAttribute('aria-hidden', 'true'); }
+  function renderBig(){
+    const m = curMa();
+    if(!m) return closeBig();
+    const n = nSets(m), pts = SET_POINTS[m.type];
+    document.getElementById('bigSet').textContent = 'Set ' + (big.set + 1);
+    document.getElementById('bigPts').textContent = pts[big.set] + ' points';
+    document.getElementById('bigRot').textContent = 'Rotation ' + (big.rot + 1) + ' / 6';
+    document.getElementById('bigPrevSet').disabled = big.set === 0;
+    document.getElementById('bigNextSet').disabled = big.set === n - 1;
+    const g = m.grids[big.set];
+    bigCourt.innerHTML = '';
+    GRID_ORDER.forEach(j => {
+      const pid = g[(j + big.rot) % 6];
+      const c = document.createElement('div');
+      c.className = 'big-cell' + (j === 2 ? ' setter' : '') + (j === 0 ? ' server' : '') + (pid ? '' : ' empty');
+      const pos = document.createElement('div'); pos.className = 'big-pos'; pos.textContent = POS[j]; c.appendChild(pos);
+      const tok = document.createElement('div'); tok.className = 'big-token';
+      const p = pid ? pInfo(m, pid) : null;
+      tok.textContent = p ? (p.num || '•') : '?';
+      c.appendChild(tok);
+      if(p){ const nm = document.createElement('div'); nm.className = 'big-name'; nm.textContent = p.nom; c.appendChild(nm); }
+      if(j === 2 || j === 0){ const t = document.createElement('div'); t.className = 'big-tag'; t.textContent = j === 2 ? 'Passeuse' : 'Service'; c.appendChild(t); }
+      bigCourt.appendChild(c);
+    });
+    if(!g.some(Boolean)){
+      const inSet = sortedPlayers(m.sheet.filter(pid => m.played[pid] && m.played[pid][big.set]).map(pid => pInfo(m, pid)));
+      const msg = document.createElement('div');
+      msg.className = 'big-empty-msg';
+      msg.textContent = 'Grille pas encore remplie' + (inSet.length ? ' — prévues : ' + inSet.map(p => p.nom).join(', ') : '');
+      bigCourt.appendChild(msg);
+    }
+  }
+  document.getElementById('bigClose').addEventListener('click', closeBig);
+  document.getElementById('bigPrevSet').addEventListener('click', () => { big.set = Math.max(0, big.set - 1); big.rot = 0; renderBig(); });
+  document.getElementById('bigNextSet').addEventListener('click', () => { const m = curMa(); big.set = Math.min(nSets(m) - 1, big.set + 1); big.rot = 0; renderBig(); });
+  document.getElementById('bigRotNext').addEventListener('click', () => { big.rot = (big.rot + 1) % 6; renderBig(); });
+  document.getElementById('bigRotBack').addEventListener('click', () => { big.rot = (big.rot + 5) % 6; renderBig(); });
+  document.getElementById('maBigBtn').addEventListener('click', () => openBig(0));
+  document.addEventListener('keydown', (e) => {
+    if(!bigView.classList.contains('show')) return;
+    if(e.key === 'Escape') closeBig();
+    else if(e.key === 'ArrowRight') document.getElementById('bigRotNext').click();
+    else if(e.key === 'ArrowLeft') document.getElementById('bigRotBack').click();
+  });
 
   // ============================================================
   //  RÉPARTITION AUTOMATIQUE — RÉSERVE
