@@ -339,13 +339,42 @@
     .big-mode button{ min-width:74px; }
   }
 
+  /* ---------- Exercices sans schéma, photo, lignes libres ---------- */
+  .card-thumb.text{ background:var(--surface); flex-direction:column; align-items:stretch; justify-content:flex-start; gap:8px; padding:14px 16px; }
+  .tt-lab{ display:flex; align-items:center; gap:6px; font-size:13px; font-weight:600; color:var(--tint); }
+  .tt-exc{ font-size:13px; line-height:1.4; color:var(--label-2); white-space:pre-line; overflow:hidden; display:-webkit-box; -webkit-line-clamp:5; -webkit-box-orient:vertical; }
+  .card-thumb.photo{ padding:0; overflow:hidden; }
+  .card-thumb.photo img{ width:100%; height:100%; object-fit:cover; border-radius:0; max-width:none; max-height:none; }
+  .se-thumb.photo{ padding:0; overflow:hidden; width:170px; align-self:flex-start; height:128px; }
+  .se-thumb.photo img{ width:100%; height:100%; max-height:none; object-fit:cover; border-radius:0; }
+  .se-name{ cursor:pointer; }
+  .se-kind{ display:inline-block; margin-left:8px; font-size:12px; font-weight:600; color:var(--tint); background:var(--tint-soft); padding:2px 8px; border-radius:999px; vertical-align:2px; letter-spacing:0; }
+  .se-expl.long{ -webkit-line-clamp:7; }
+  .se-item.libre{ align-items:flex-start; }
+  .se-item.libre .se-num{ background:var(--fill); color:var(--label-2); }
+  .se-item.libre .se-handle{ align-self:stretch; }
+  .se-libre-title{ width:100%; border:0; background:none; font:inherit; font-size:17px; font-weight:600; letter-spacing:-.01em; color:var(--label); padding:3px 0; }
+  .se-libre-text{ width:100%; border:0; background:none; font:inherit; font-size:15px; line-height:1.4; color:var(--label-2); padding:0; resize:none; overflow:hidden; min-height:22px; }
+  .se-libre-title:focus, .se-libre-text:focus{ outline:none; }
+  .se-libre-title::placeholder, .se-libre-text::placeholder{ color:var(--label-3); font-weight:400; }
+  .fiche-form .modal-textarea{ min-height:64px; resize:none; overflow:hidden; }
+  .fiche-photo img{ display:block; max-width:100%; max-height:280px; border-radius:10px; margin-bottom:10px; }
+  .fiche-photo-btns{ display:flex; gap:8px; margin-bottom:18px; }
+  .mini-btn.danger{ color:var(--danger); }
+  .tx-sheet{ max-width:720px; margin:10px auto 0; background:var(--surface); border-radius:16px; padding:22px 22px 6px; box-shadow:var(--shadow); }
+  .tx-sheet .fiche-form > .modal-input:first-of-type{ font-size:22px; font-weight:600; letter-spacing:-.01em; }
+
   /* ---------- Sélection d'exercices ---------- */
   .modal-card.picker{ max-width:640px; max-height:88vh; display:flex; flex-direction:column; padding-top:18px; }
   .modal-card.picker .search{ flex:none; margin-top:6px; }
   .pick-list{ flex:1; overflow-y:auto; margin:12px -18px 0; display:flex; flex-direction:column; min-height:120px; border-top:.5px solid var(--sep); }
   .pick-row{ display:flex; align-items:center; gap:12px; padding:8px 18px; border-bottom:.5px solid var(--sep); cursor:pointer; }
   .pick-row:active{ background:var(--fill); }
-  .pick-row img{ width:96px; height:52px; object-fit:contain; background:var(--thumb-bg); border-radius:6px; flex-shrink:0; }
+  .pick-thumb{ width:96px; height:52px; background:var(--thumb-bg); border-radius:6px; flex-shrink:0; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  .pick-thumb img{ max-width:100%; max-height:100%; }
+  .pick-thumb.photo img{ width:100%; height:100%; object-fit:cover; }
+  .pick-thumb.text{ background:var(--fill); }
+  .pick-thumb .tt-lab span{ display:none; }
   .pick-row .pick-name{ flex:1; font-weight:500; font-size:16px; }
   .pick-row .pick-order{ width:26px; height:26px; border-radius:50%; border:1.5px solid var(--label-3); display:flex; align-items:center; justify-content:center; font-family:var(--font-round); font-weight:700; font-size:14px; flex-shrink:0; }
   .pick-row.on .pick-order{ background:var(--tint); border-color:var(--tint); color:var(--on-tint); }
@@ -467,7 +496,7 @@
     <div class="lib-grid" id="seGrid" style="display:none"></div>
     <div class="lib-grid" id="maGrid" style="display:none"></div>
     <div class="lib-empty" id="libEmpty" style="display:none"></div>
-    <div class="app-version" id="appVersion">Version 06/12 · affichages Rotation et Match</div>
+    <div class="app-version" id="appVersion">Version 29/12 · exercices sans schéma</div>
   </div>
 </div>
 
@@ -504,6 +533,20 @@
 <footer id="toolbar"></footer>
 </div>
 
+<div class="view hidden" id="textView">
+  <header>
+    <div class="title-wrap">
+      <button class="back-btn" id="txBack"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="txBackLabel">Bibliothèque</span></button>
+      <div class="title"><span id="txTitle">Nouvel exercice</span><small id="txSub">Exercice sans schéma · enregistré automatiquement</small></div>
+    </div>
+    <div class="header-right">
+      <button class="icon-btn" id="txAddSchema">Ajouter un schéma</button>
+      <button class="icon-btn" id="txMore" aria-label="Plus d'actions"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><circle cx="13" cy="13" r="11" stroke="currentColor" stroke-width="1.8"/><circle cx="8" cy="13" r="1.6" fill="currentColor"/><circle cx="13" cy="13" r="1.6" fill="currentColor"/><circle cx="18" cy="13" r="1.6" fill="currentColor"/></svg></button>
+    </div>
+  </header>
+  <div class="lib-body"><div class="tx-sheet" id="txForm"></div></div>
+</div>
+
 <div class="view hidden" id="seanceView">
   <header>
     <div class="title-wrap">
@@ -512,6 +555,7 @@
     </div>
     <div class="header-right">
       <button class="icon-btn primary" id="seAdd">+ Ajouter des exercices</button>
+      <button class="icon-btn" id="seAddLine">+ Ligne libre</button>
       <button class="icon-btn" id="sePrint">PDF</button>
     </div>
   </header>
@@ -524,7 +568,7 @@
       <datalist id="seCatList"></datalist>
     </div>
     <div id="seItems"></div>
-    <div class="lib-empty" id="seEmpty" style="display:none"><strong>Séance vide</strong>Ajoute des exercices depuis ta bibliothèque. Ce sont des copies : tu peux les adapter pour cette séance sans toucher à l'original.</div>
+    <div class="lib-empty" id="seEmpty" style="display:none"><strong>Séance vide</strong>Ajoute des exercices depuis ta bibliothèque (ce sont des copies : tu peux les adapter pour cette séance sans toucher à l'original), ou une ligne libre pour l'échauffement, un jeu ou les étirements.</div>
   </div>
 </div>
 
@@ -659,15 +703,7 @@
 <div class="modal-overlay" id="ficheOverlay">
   <div class="modal-card wide">
     <div class="modal-title">Fiche de l'exercice</div>
-    <label class="field-label" for="ficheNom">Nom</label>
-    <input class="modal-input" id="ficheNom" type="text" placeholder="Ex. Manchette en binôme vers la cible">
-    <label class="field-label" for="ficheExpl">Explication</label>
-    <textarea class="modal-textarea" id="ficheExpl" rows="5" placeholder="Mise en place, déroulement, consignes..."></textarea>
-    <label class="field-label" for="ficheReussite">Critère de réussite</label>
-    <input class="modal-input" id="ficheReussite" type="text" placeholder="Ex. 8 réceptions sur 10 vers la cible">
-    <label class="field-label" for="ficheTags">Tags</label>
-    <input class="modal-input" id="ficheTags" type="text" placeholder="Ex. manchette, binôme, échauffement">
-    <div class="field-help">Sépare les tags par des virgules.</div>
+    <div id="ficheFormHost"></div>
     <div class="modal-actions">
       <button class="modal-btn" id="ficheCancel">Annuler</button>
       <button class="modal-btn confirm" id="ficheSave">Enregistrer</button>
@@ -1104,10 +1140,6 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
   const btnFiche = document.getElementById('btnFiche');
   const btnNew = document.getElementById('btnNew');
   const ficheOverlay = document.getElementById('ficheOverlay');
-  const ficheNom = document.getElementById('ficheNom');
-  const ficheExpl = document.getElementById('ficheExpl');
-  const ficheReussite = document.getElementById('ficheReussite');
-  const ficheTags = document.getElementById('ficheTags');
 
   // ---------- Popup interne (remplace prompt/confirm natifs, peu fiables en aperçu embarqué) ----------
   let modalOnConfirm = null;
@@ -1193,7 +1225,152 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
   function cloneSlotData(slot){
     return { mode: slot.mode, side: slot.side || 'left', split: !!slot.split, elements: JSON.parse(JSON.stringify(slot.elements)), counters: {...slot.counters}, history: [] };
   }
-  function emptyFiche(){ return { nom:'', explication:'', reussite:'', tags:[] }; }
+  // ---------- Fiche d'un exercice ----------
+  // texte : exercice sans schéma · photo : image JPEG (data URL) facultative
+  const FICHE_SECTIONS = [['organisation', 'Organisation'], ['deroulement', 'Déroulement'], ['consignes', 'Consignes / points clés'], ['variantes', 'Évolutions']];
+  function emptyFiche(){ return { nom:'', organisation:'', deroulement:'', consignes:'', variantes:'', reussite:'', tags:[], texte:false, photo:'' }; }
+  // Anciens exercices : l'« explication » est répartie dans les rubriques selon le début de chaque ligne
+  // (« Consignes : … » → consignes, « Volume … » / « Source : … » → organisation, « Variante : … » → évolutions, le reste → déroulement)
+  function splitExplication(t){
+    const o = { organisation: [], deroulement: [], consignes: [], variantes: [] };
+    String(t || '').split(/\n+/).map(l => l.trim()).filter(Boolean).forEach(l => {
+      const n = l.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      if(/^(consignes?|reperes?|points? cles?|criteres? d'observation)\s*:/.test(n)) o.consignes.push(l.replace(/^(consignes?|points? cl[ée]s?)\s*:\s*/i, ''));
+      else if(/^(evolutions?|variantes?|progressions?)\s*:/.test(n)) o.variantes.push(l.replace(/^[^:]+:\s*/, ''));
+      else if(/^(volume|materiel|organisation|mise en place|source|disposition)\b/.test(n)) o.organisation.push(l.replace(/^(organisation|mise en place)\s*:\s*/i, ''));
+      else o.deroulement.push(l);
+    });
+    // le déroulement d'un ancien exercice est un paragraphe, pas une liste d'étapes
+    return { organisation: o.organisation.join('\n'), deroulement: o.deroulement.join(' '), consignes: o.consignes.join('\n'), variantes: o.variantes.join('\n') };
+  }
+  function normalizeFiche(f){
+    f = f || {};
+    const s = (v) => String(v || '');
+    const hasNew = ['organisation', 'deroulement', 'consignes', 'variantes'].some(k => f[k]);
+    const old = (!hasNew && f.explication) ? splitExplication(f.explication) : null;
+    return {
+      nom: s(f.nom),
+      organisation: old ? old.organisation : s(f.organisation),
+      deroulement: old ? old.deroulement : s(f.deroulement),
+      consignes: old ? old.consignes : s(f.consignes),
+      variantes: old ? old.variantes : s(f.variantes),
+      reussite: s(f.reussite),
+      tags: Array.isArray(f.tags) ? f.tags.map(t => String(t).trim()).filter(Boolean) : [],
+      texte: !!f.texte,
+      photo: (typeof f.photo === 'string' && /^data:image\/(jpeg|png|webp);base64,/.test(f.photo)) ? f.photo : ''
+    };
+  }
+  // Étapes du déroulement : une par ligne (une numérotation tapée à la main est retirée)
+  function ficheSteps(t){
+    return String(t || '').split(/\n+/).map(l => l.replace(/^\s*(?:\d+\s*[.)]\s*|\d+\s+-\s+|[-•*]\s+)/, '').trim()).filter(Boolean);
+  }
+  function ficheSections(f){
+    return FICHE_SECTIONS.map(([key, label]) => ({ key, label, text: String(f[key] || '').trim() }))
+      .filter(x => x.text)
+      .map(x => x.key === 'deroulement' ? { ...x, steps: ficheSteps(x.text) } : x);
+  }
+  function sectionText(x){ return x.steps && x.steps.length > 1 ? x.steps.map((t, i) => (i + 1) + '. ' + t).join('\n') : x.text; }
+  // aperçu : dans l'ordre de la fiche, ou déroulement d'abord quand la place est comptée
+  function ficheExcerpt(f, deroulementFirst){
+    const secs = ficheSections(f);
+    if(deroulementFirst) secs.sort((a, b) => (b.key === 'deroulement') - (a.key === 'deroulement'));
+    return secs.map(sectionText).join('\n');
+  }
+  function ficheHay(f){ return [f.nom, f.organisation, f.deroulement, f.consignes, f.variantes, f.reussite, (f.tags || []).join(' ')].join(' '); }
+  function ficheHasContent(f){ return !!(f.nom || f.organisation || f.deroulement || f.consignes || f.variantes || f.reussite || (f.tags && f.tags.length) || f.photo); }
+  function parseTags(t){
+    const seen = new Set();
+    return String(t || '').split(',').map(x => x.trim()).filter(x => { const k = x.toLowerCase(); if(!x || seen.has(k)) return false; seen.add(k); return true; });
+  }
+  // Photo : redimensionnée (1400 px max) et compressée en JPEG pour rester légère
+  function resizePhoto(file){
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        const max = 1400, k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height);
+        ctx.drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        resolve(c.toDataURL('image/jpeg', 0.82));
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('image illisible')); };
+      img.src = url;
+    });
+  }
+  // Formulaire de fiche (utilisé par la fenêtre « Fiche » et par l'écran des exercices sans schéma)
+  function makeFicheForm(onInput){
+    const el = document.createElement('div');
+    el.className = 'fiche-form';
+    el.innerHTML =
+      '<label class="field-label">Nom</label><input class="modal-input" data-k="nom" type="text" placeholder="Ex. Le 8 autour des cônes">' +
+      '<label class="field-label">Organisation</label><textarea class="modal-textarea" data-k="organisation" rows="2" placeholder="Matériel, disposition, groupes… Ex. 2 cônes à 3 m, colonnes de 3"></textarea>' +
+      '<label class="field-label">Déroulement</label><textarea class="modal-textarea" data-k="deroulement" rows="4" placeholder="Une étape par ligne"></textarea>' +
+      '<div class="field-help">Une étape par ligne : elles sont numérotées automatiquement.</div>' +
+      '<label class="field-label">Consignes / points clés</label><textarea class="modal-textarea" data-k="consignes" rows="2" placeholder="Ce que tu corriges, ce que tu observes"></textarea>' +
+      '<label class="field-label">Évolutions</label><textarea class="modal-textarea" data-k="variantes" rows="2" placeholder="Plus facile, plus difficile…"></textarea>' +
+      '<label class="field-label">Critère de réussite</label><input class="modal-input" data-k="reussite" type="text" placeholder="Ex. 8 réceptions sur 10 vers la cible">' +
+      '<label class="field-label">Tags</label><input class="modal-input" data-k="tags" type="text" placeholder="Ex. manchette, déplacement, échauffement">' +
+      '<div class="field-help">Sépare les tags par des virgules.</div>' +
+      '<label class="field-label">Photo</label><div class="fiche-photo"></div>' +
+      '<input type="file" accept="image/*" hidden>';
+    const field = (k) => el.querySelector('[data-k="' + k + '"]');
+    const photoBox = el.querySelector('.fiche-photo');
+    const file = el.querySelector('input[type=file]');
+    let photo = '';
+    const grow = (ta) => { ta.style.height = 'auto'; ta.style.height = Math.max(ta.scrollHeight + 2, 0) + 'px'; };
+    function renderPhoto(){
+      photoBox.innerHTML = '';
+      if(photo){
+        const img = document.createElement('img'); img.src = photo; img.alt = 'Photo de l\'exercice';
+        photoBox.appendChild(img);
+      }
+      const row = document.createElement('div'); row.className = 'fiche-photo-btns';
+      const add = document.createElement('button'); add.type = 'button'; add.className = 'mini-btn';
+      add.textContent = photo ? 'Remplacer la photo' : 'Ajouter une photo';
+      add.addEventListener('click', () => file.click());
+      row.appendChild(add);
+      if(photo){
+        const del = document.createElement('button'); del.type = 'button'; del.className = 'mini-btn danger';
+        del.textContent = 'Retirer';
+        del.addEventListener('click', () => { photo = ''; renderPhoto(); if(onInput) onInput(); });
+        row.appendChild(del);
+      }
+      photoBox.appendChild(row);
+    }
+    file.addEventListener('change', async () => {
+      const f = file.files && file.files[0];
+      file.value = '';
+      if(!f) return;
+      try{ photo = await resizePhoto(f); renderPhoto(); if(onInput) onInput(); }
+      catch(err){ toast('Cette image ne peut pas être lue'); }
+    });
+    el.querySelectorAll('textarea').forEach(ta => ta.addEventListener('input', () => grow(ta)));
+    el.querySelectorAll('[data-k]').forEach(x => x.addEventListener('input', () => { if(onInput) onInput(); }));
+    return {
+      el,
+      set(f){
+        f = normalizeFiche(f);
+        ['nom', 'organisation', 'deroulement', 'consignes', 'variantes', 'reussite'].forEach(k => { field(k).value = f[k]; });
+        field('tags').value = f.tags.join(', ');
+        photo = f.photo;
+        renderPhoto();
+        requestAnimationFrame(() => el.querySelectorAll('textarea').forEach(grow));
+      },
+      get(){
+        const o = {};
+        ['nom', 'organisation', 'deroulement', 'consignes', 'variantes', 'reussite'].forEach(k => { o[k] = field(k).value.trim(); });
+        o.tags = parseTags(field('tags').value);
+        o.photo = photo;
+        return o;
+      },
+      focus(){ field('nom').focus(); },
+      grow(){ el.querySelectorAll('textarea').forEach(grow); }
+    };
+  }
   let fiche = emptyFiche();
   function newPhase(n, cloneFromSlot){
     return { id:'p'+n, label:'Phase '+n, description:'', evolutions:[ { id:'e1', label:'Base', slot: cloneFromSlot ? cloneSlotData(cloneFromSlot) : newSlot('full') } ] };
@@ -1999,6 +2176,7 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
       ['Créer le PDF de l\'exercice', () => btnPrint.click()],
       ['Exporter en image', () => btnExportPng.click()],
       ['Exporter en .json', () => btnExportJson.click()],
+      ['Passer en texte seul (sans schéma)', () => schemaToText()],
     ];
     if(editCtx && editCtx.kind === 'exercise') items.push(['Nouvel exercice', () => btnNew.click()]);
     actionSheet(fiche.nom || 'Exercice', items);
@@ -2006,26 +2184,17 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
 
   // ---------- Fiche de l'exercice ----------
   function updateTitle(){ exTitle.textContent = fiche.nom || 'Nouvel exercice'; }
+  const ficheForm = makeFicheForm(null);
+  document.getElementById('ficheFormHost').appendChild(ficheForm.el);
   btnFiche.addEventListener('click', () => {
-    ficheNom.value = fiche.nom || '';
-    ficheExpl.value = fiche.explication || '';
-    ficheReussite.value = fiche.reussite || '';
-    ficheTags.value = (fiche.tags || []).join(', ');
+    ficheForm.set(fiche);
     ficheOverlay.classList.add('show');
-    setTimeout(() => ficheNom.focus(), 30);
+    setTimeout(() => { ficheForm.grow(); ficheForm.focus(); }, 30);
   });
   document.getElementById('ficheCancel').addEventListener('click', () => ficheOverlay.classList.remove('show'));
   ficheOverlay.addEventListener('click', (e) => { if(e.target === ficheOverlay) ficheOverlay.classList.remove('show'); });
   document.getElementById('ficheSave').addEventListener('click', () => {
-    fiche.nom = ficheNom.value.trim();
-    fiche.explication = ficheExpl.value.trim();
-    fiche.reussite = ficheReussite.value.trim();
-    const seen = new Set();
-    fiche.tags = ficheTags.value.split(',').map(t => t.trim()).filter(t => {
-      const k = t.toLowerCase();
-      if(!t || seen.has(k)) return false;
-      seen.add(k); return true;
-    });
+    fiche = { ...fiche, ...ficheForm.get() };
     ficheOverlay.classList.remove('show');
     updateTitle(); updatePrintTitleText(); autoSave();
   });
@@ -2033,7 +2202,7 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
   // ---------- Nouvel exercice (depuis l'éditeur) ----------
   btnNew.addEventListener('click', async () => {
     await leaveCurrentExercise();
-    openExercise(blankRecord());
+    chooseNewExercise();
   });
 
   // ---------- Note propre à une phase ----------
@@ -2094,7 +2263,8 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
       measure.font = bodyFont;
       // Blocs de texte : explication, note de phase, critère de réussite
       const blocks = [];
-      if(fiche.explication) blocks.push(splitLines(measure, fiche.explication, w - 8, 6));
+      const exc = ficheExcerpt(fiche);
+      if(exc) blocks.push(splitLines(measure, exc, w - 8, 8));
       if(phases[curPhase].description) blocks.push(splitLines(measure, phases[curPhase].description, w - 8, 3));
       if(fiche.reussite) blocks.push(splitLines(measure, 'Réussite : ' + fiche.reussite, w - 8, 2));
       const lineH = 16;
@@ -2136,7 +2306,7 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
     saveCurrentIntoSlot();
     return {
       version: 2,
-      fiche: { nom: fiche.nom, explication: fiche.explication, reussite: fiche.reussite, tags: [...(fiche.tags||[])] },
+      fiche: { ...normalizeFiche(fiche), tags: [...(fiche.tags || [])] },
       phases: phases.map(ph => ({
         label: ph.label,
         description: ph.description || '',
@@ -2165,7 +2335,7 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
         }
       }))
     }));
-    fiche = { nom: f.nom || '', explication: f.explication || '', reussite: f.reussite || '', tags: Array.isArray(f.tags) ? f.tags : [] };
+    fiche = normalizeFiche(f);
     phases = newPhases;
     curPhase = 0; curEvo = 0;
     renderPhaseTabs(); renderEvoTabs();
@@ -2254,7 +2424,8 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
       document.querySelector('main').insertBefore(el, svg);
     }
     const parts = [ fiche.nom || 'Exercice', phases[curPhase].label + ' — ' + phases[curPhase].evolutions[curEvo].label ];
-    if(fiche.explication) parts.push(fiche.explication);
+    const exc = ficheExcerpt(fiche);
+    if(exc) parts.push(exc);
     if(phases[curPhase].description) parts.push(phases[curPhase].description);
     if(fiche.reussite) parts.push('Réussite : ' + fiche.reussite);
     el.textContent = parts.join(' — ');
@@ -2367,14 +2538,15 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
   }
   // Valide et nettoie un exercice (fichier .json, sauvegarde, brouillon). Lève une erreur si invalide.
   function normalizeExercise(data){
-    if(!data || !Array.isArray(data.phases) || !data.phases.length) throw new Error('format invalide');
-    const f = data.fiche || {};
+    if(!data || typeof data !== 'object') throw new Error('format invalide');
+    // un exercice sans schéma peut arriver sans phases : on lui donne un terrain vide (caché)
+    if(!Array.isArray(data.phases) || !data.phases.length){
+      if(!data.fiche) throw new Error('format invalide');
+      data = { ...data, phases: [{ label: 'Phase 1', evolutions: [{ label: 'Base', slot: { mode: 'full' } }] }] };
+    }
     return {
       version: 2,
-      fiche: {
-        nom: String(f.nom || ''), explication: String(f.explication || ''), reussite: String(f.reussite || ''),
-        tags: Array.isArray(f.tags) ? f.tags.map(t => String(t).trim()).filter(Boolean) : []
-      },
+      fiche: normalizeFiche(data.fiche),
       phases: data.phases.map((ph, i) => ({
         label: ph.label || ('Phase ' + (i + 1)),
         description: ph.description || '',
@@ -2401,9 +2573,11 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
   function blankRecord(){
     return makeRecord({ phases: [{ label: 'Phase 1', evolutions: [{ label: 'Base', slot: { mode: 'full' } }] }] });
   }
+  function blankTextRecord(){
+    return makeRecord({ fiche: { texte: true }, phases: [{ label: 'Phase 1', evolutions: [{ label: 'Base', slot: { mode: 'full' } }] }] });
+  }
   function isEmptyData(d){
-    const f = d.fiche;
-    if(f.nom || f.explication || f.reussite || (f.tags && f.tags.length)) return false;
+    if(ficheHasContent(d.fiche)) return false;
     if(d.phases.length > 1) return false;
     return d.phases.every(ph => !ph.description && ph.evolutions.length === 1 && ph.evolutions.every(ev => !ev.slot.elements.length));
   }
@@ -2432,7 +2606,9 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
   const seanceView = document.getElementById('seanceView');
   const rosterView = document.getElementById('rosterView');
   const matchView = document.getElementById('matchView');
+  const textView = document.getElementById('textView');
   function showView(v){
+    textView.classList.toggle('hidden', v !== 'text');
     rosterView.classList.toggle('hidden', v !== 'roster');
     matchView.classList.toggle('hidden', v !== 'match');
     libraryView.classList.toggle('hidden', v !== 'library');
@@ -2452,9 +2628,13 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
   const editorSubtitle = document.querySelector('#editorView .title small');
   const btnBackLabel = document.getElementById('btnBackLabel');
 
+  // Ce qui est ouvert : l'éditeur de schéma, ou l'écran d'un exercice sans schéma
+  let editSurface = 'editor';   // 'editor' | 'text'
+  let txData = null;            // exercice ouvert dans l'écran texte
+  function currentData(){ return editSurface === 'text' ? JSON.parse(JSON.stringify(txData)) : buildExportData(); }
   async function saveCurrent(){
     if(!editCtx) return;
-    const data = buildExportData();
+    const data = currentData();
     const str = JSON.stringify(data);
     if(str === lastSaved) return;
     lastSaved = str;
@@ -2477,6 +2657,8 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
   function autoSave(){ saveCurrent(); }
 
   function openEditor(data, ctx){
+    if(data && data.fiche && data.fiche.texte){ openText(data, ctx); return; }
+    editSurface = 'editor';
     editCtx = ctx;
     const inSeance = ctx.kind === 'item';
     editorSubtitle.textContent = inSeance ? "Copie dans la séance — l'exercice de la bibliothèque n'est pas modifié" : 'Enregistré automatiquement dans la bibliothèque';
@@ -2492,7 +2674,7 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
   // Quitte l'éditeur : enregistre, ou retire un nouvel exercice resté vide
   async function leaveCurrentExercise(){
     if(!editCtx) return;
-    if(editCtx.kind === 'exercise' && isEmptyData(buildExportData())){
+    if(editCtx.kind === 'exercise' && isEmptyData(currentData())){
       libCache.delete(editCtx.id);
       try{ await Store.del(editCtx.id); }catch(err){}
     } else {
@@ -2507,6 +2689,82 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
     showView('library');
     renderLibrary();
   });
+  // ---------- Écran d'un exercice sans schéma ----------
+  const txTitle = document.getElementById('txTitle');
+  let txTimer = null;
+  const txForm = makeFicheForm(() => {
+    if(!txData) return;
+    txData.fiche = { ...txData.fiche, ...txForm.get() };
+    txTitle.textContent = txData.fiche.nom || 'Nouvel exercice';
+    clearTimeout(txTimer);
+    txTimer = setTimeout(saveCurrent, 400);
+  });
+  document.getElementById('txForm').appendChild(txForm.el);
+  function openText(data, ctx){
+    editSurface = 'text';
+    editCtx = ctx;
+    txData = normalizeExercise(JSON.parse(JSON.stringify(data)));
+    txData.fiche.texte = true;
+    const inSeance = ctx.kind === 'item';
+    document.getElementById('txBackLabel').textContent = inSeance ? 'Séance' : 'Bibliothèque';
+    document.getElementById('txSub').textContent = inSeance ? "Copie dans la séance — l'exercice de la bibliothèque n'est pas modifié" : 'Exercice sans schéma · enregistré automatiquement';
+    txTitle.textContent = txData.fiche.nom || 'Nouvel exercice';
+    txForm.set(txData.fiche);
+    showView('text');
+    textView.querySelector('.lib-body').scrollTop = 0;
+    lastSaved = JSON.stringify(currentData());
+    if(!txData.fiche.nom) setTimeout(() => txForm.focus(), 60);
+  }
+  document.getElementById('txBack').addEventListener('click', async () => {
+    clearTimeout(txTimer);
+    const ctx = editCtx;
+    await leaveCurrentExercise();
+    txData = null; editSurface = 'editor';
+    if(ctx && ctx.kind === 'item'){ openSeance(ctx.seanceId); return; }
+    showView('library');
+    renderLibrary();
+  });
+  // Ajouter un schéma : l'exercice passe dans l'éditeur (un schéma déjà dessiné avant réapparaît)
+  async function textToSchema(){
+    if(!txData) return;
+    clearTimeout(txTimer);
+    txData.fiche.texte = false;
+    const data = JSON.parse(JSON.stringify(txData)), ctx = editCtx;
+    await saveCurrent();
+    txData = null;
+    openEditor(data, ctx);
+  }
+  document.getElementById('txAddSchema').addEventListener('click', textToSchema);
+  // Passer en texte seul depuis l'éditeur : le schéma est gardé de côté
+  async function schemaToText(){
+    const data = buildExportData();
+    const hasDrawing = data.phases.some(ph => ph.evolutions.some(ev => ev.slot.elements.length));
+    if(hasDrawing){
+      const ok = await openModal({ title: 'Passer en texte seul', message: "Le schéma n'est plus affiché, mais il est gardé : « Ajouter un schéma » le fera réapparaître.", confirmLabel: 'Passer en texte seul' });
+      if(!ok) return;
+    }
+    data.fiche.texte = true;
+    await saveCurrent();
+    openText(data, editCtx);
+    lastSaved = '';      // force l'enregistrement du passage en texte seul
+    await saveCurrent();
+  }
+  document.getElementById('txMore').addEventListener('click', () => {
+    if(!txData) return;
+    const items = [
+      ["Créer le PDF de l'exercice", () => exportExercisePdf()],
+      ['Exporter en .json', () => { saveCurrent(); downloadJson(currentData(), (slug(txData.fiche.nom) || 'exercice-volley') + '.json'); }],
+    ];
+    if(editCtx && editCtx.kind === 'exercise') items.push(['Nouvel exercice', async () => { clearTimeout(txTimer); await leaveCurrentExercise(); chooseNewExercise(); }]);
+    actionSheet(txData.fiche.nom || 'Exercice', items);
+  });
+  // Nouvel exercice : avec schéma ou texte seul
+  function chooseNewExercise(){
+    actionSheet('Nouvel exercice', [
+      ['Avec schéma', () => openExercise(blankRecord())],
+      ['Texte seul (sans schéma)', () => openExercise(blankTextRecord())],
+    ]);
+  }
   setInterval(() => { if(editCtx) saveCurrent(); }, 2000);
   window.addEventListener('pagehide', () => saveCurrent());
   document.addEventListener('visibilitychange', () => { if(document.hidden) saveCurrent(); });
@@ -2637,7 +2895,7 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
     // Recherche : tous les mots doivent apparaître (sans tenir compte des accents)
     const words = norm(libState.q).split(/\s+/).filter(Boolean);
     let list = recs.filter(r => {
-      const hay = norm([r.fiche.nom, r.fiche.explication, r.fiche.reussite, (r.fiche.tags || []).join(' '),
+      const hay = norm([ficheHay(r.fiche),
                         r.phases.map(p => p.label + ' ' + (p.description || '')).join(' ')].join(' '));
       if(!words.every(w => hay.includes(w))) return false;
       const rt = new Set((r.fiche.tags || []).map(norm));
@@ -2669,11 +2927,7 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
   function buildCard(r){
     const card = document.createElement('div');
     card.className = 'card';
-    const th = document.createElement('div');
-    th.className = 'card-thumb';
-    const url = thumbUrl(r);
-    if(url){ const img = document.createElement('img'); img.src = url; img.alt = ''; th.appendChild(img); }
-    card.appendChild(th);
+    card.appendChild(buildThumbBox(r, 'card-thumb'));
 
     const body = document.createElement('div');
     body.className = 'card-body';
@@ -2692,8 +2946,14 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
     const meta = document.createElement('div');
     meta.className = 'card-meta';
     const nEvo = r.phases.reduce((n, p) => n + p.evolutions.length, 0);
-    const parts = [r.phases[0].evolutions[0].slot.mode === 'half' ? 'Demi-terrain' : 'Terrain complet', plural(r.phases.length, 'phase', 'phases')];
-    if(nEvo > r.phases.length) parts.push(plural(nEvo - r.phases.length, 'évolution', 'évolutions'));
+    let parts;
+    if(r.fiche.texte){
+      parts = ['Texte seul'];
+      if(r.fiche.photo) parts.push('photo');
+    } else {
+      parts = [r.phases[0].evolutions[0].slot.mode === 'half' ? 'Demi-terrain' : 'Terrain complet', plural(r.phases.length, 'phase', 'phases')];
+      if(nEvo > r.phases.length) parts.push(plural(nEvo - r.phases.length, 'évolution', 'évolutions'));
+    }
     meta.textContent = parts.join(' · ');
     foot.appendChild(meta);
     const more = document.createElement('button');
@@ -2706,6 +2966,29 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
     card.appendChild(body);
     card.addEventListener('click', () => { const rec = libCache.get(r.id); if(rec) openExercise(rec); });
     return card;
+  }
+
+  // Vignette d'un exercice : schéma, ou pour un exercice sans schéma sa photo ou le début de sa fiche
+  const TEXT_ICON = '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="2.5" y="1.8" width="13" height="14.4" rx="2.2"/><path d="M5.6 6h6.8M5.6 9h6.8M5.6 12h4.2"/></svg>';
+  function buildThumbBox(r, cls){
+    const th = document.createElement('div');
+    if(r.fiche.texte && r.fiche.photo){
+      th.className = cls + ' photo';
+      const img = document.createElement('img'); img.src = r.fiche.photo; img.alt = ''; th.appendChild(img);
+    } else if(r.fiche.texte){
+      th.className = cls + ' text';
+      const lab = document.createElement('div'); lab.className = 'tt-lab'; lab.innerHTML = TEXT_ICON + '<span>Texte</span>';
+      th.appendChild(lab);
+      if(cls === 'card-thumb'){
+        const ex = document.createElement('div'); ex.className = 'tt-exc'; ex.textContent = ficheExcerpt(r.fiche) || 'Fiche à compléter';
+        th.appendChild(ex);
+      }
+    } else {
+      th.className = cls;
+      const url = thumbUrl(r);
+      if(url){ const img = document.createElement('img'); img.src = url; img.alt = ''; th.appendChild(img); }
+    }
+    return th;
   }
 
   // ---------- Menu d'actions d'une carte ----------
@@ -2756,7 +3039,7 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
   }
 
   // ---------- Barre du haut ----------
-  document.getElementById('libNew').addEventListener('click', () => openExercise(blankRecord()));
+  document.getElementById('libNew').addEventListener('click', () => chooseNewExercise());
   libSearch.addEventListener('input', () => { libState.q = libSearch.value; renderLibrary(); });
   libSort.addEventListener('change', () => { libState.sort = libSort.value; renderLibrary(); });
 
@@ -2885,10 +3168,13 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
       updatedAt: (keepId && data.updatedAt) || now,
       date: /^\d{4}-\d{2}-\d{2}$/.test(data.date || '') ? data.date : todayIso(),
       categorie: String(data.categorie || ''), theme: String(data.theme || ''), remarque: String(data.remarque || ''),
-      items: (Array.isArray(data.items) ? data.items : []).map(it => ({
-        uid: it.uid || newId(), sourceId: it.sourceId || null,
-        exercise: normalizeExercise(it.exercise), resultat: String(it.resultat || ''), updatedAt: it.updatedAt || now
-      }))
+      items: (Array.isArray(data.items) ? data.items : []).map(it => it && it.libre
+        // ligne libre : quelques mots (échauffement, jeu, étirements…) sans exercice de la bibliothèque
+        ? { uid: it.uid || newId(), libre: true, titre: String(it.titre || ''), texte: String(it.texte || ''), updatedAt: it.updatedAt || now }
+        : {
+          uid: it.uid || newId(), sourceId: it.sourceId || null,
+          exercise: normalizeExercise(it.exercise), resultat: String(it.resultat || ''), updatedAt: it.updatedAt || now
+        })
     };
   }
   function isEmptySeance(se){ return !se.items.length && !se.theme && !se.remarque; }
@@ -3057,9 +3343,10 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
     updateSeTitle();
     seItems.innerHTML = '';
     se.items.forEach((it, i) => {
+      if(it.libre){ seItems.appendChild(buildLibreRow(se, it, i)); return; }
       const ex = it.exercise;
       const row = document.createElement('div');
-      row.className = 'se-item';
+      row.className = 'se-item' + (ex.fiche.texte ? ' texte' : '');
 
       const handle = document.createElement('div');
       handle.className = 'se-handle';
@@ -3073,24 +3360,30 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
       num.textContent = i + 1;
       row.appendChild(num);
 
-      const th = document.createElement('div');
-      th.className = 'se-thumb';
-      th.title = 'Modifier le schéma';
-      const url = renderThumbCached('it:' + it.uid, it.updatedAt, ex.phases[0].evolutions[0].slot);
-      if(url){ const img = document.createElement('img'); img.src = url; img.alt = ''; th.appendChild(img); }
-      th.addEventListener('click', () => editItem(it.uid));
-      row.appendChild(th);
+      // vignette : le schéma, ou la photo d'un exercice sans schéma (rien s'il n'y en a pas)
+      if(!ex.fiche.texte || ex.fiche.photo){
+        const th = document.createElement('div');
+        th.className = 'se-thumb' + (ex.fiche.texte ? ' photo' : '');
+        th.title = ex.fiche.texte ? 'Modifier la fiche' : 'Modifier le schéma';
+        const url = ex.fiche.texte ? ex.fiche.photo : renderThumbCached('it:' + it.uid, it.updatedAt, ex.phases[0].evolutions[0].slot);
+        if(url){ const img = document.createElement('img'); img.src = url; img.alt = ''; th.appendChild(img); }
+        th.addEventListener('click', () => editItem(it.uid));
+        row.appendChild(th);
+      }
 
       const main = document.createElement('div');
       main.className = 'se-main';
       const name = document.createElement('div');
       name.className = 'se-name';
       name.textContent = ex.fiche.nom || 'Sans nom';
+      if(ex.fiche.texte){ const tg = document.createElement('span'); tg.className = 'se-kind'; tg.textContent = 'Texte'; name.appendChild(tg); }
+      name.addEventListener('click', () => editItem(it.uid));
       main.appendChild(name);
-      if(ex.fiche.explication){
+      const exc = ficheExcerpt(ex.fiche, !ex.fiche.texte);
+      if(exc){
         const e = document.createElement('div');
-        e.className = 'se-expl';
-        e.textContent = ex.fiche.explication;
+        e.className = 'se-expl' + (ex.fiche.texte ? ' long' : '');
+        e.textContent = exc;
         main.appendChild(e);
       }
       if(ex.fiche.reussite){
@@ -3126,6 +3419,81 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
     });
     seEmpty.style.display = se.items.length ? 'none' : 'block';
   }
+  // ---------- Lignes libres ----------
+  function growArea(ta){ ta.style.height = 'auto'; ta.style.height = (ta.scrollHeight + 2) + 'px'; }
+  function buildLibreRow(se, it, i){
+    const row = document.createElement('div');
+    row.className = 'se-item libre';
+    row.dataset.uid = it.uid;
+    const handle = document.createElement('div');
+    handle.className = 'se-handle';
+    handle.setAttribute('aria-label', 'Glisser pour changer l\'ordre');
+    handle.innerHTML = '<svg width="14" height="22" viewBox="0 0 14 22" fill="currentColor"><circle cx="4" cy="4" r="2"/><circle cx="10" cy="4" r="2"/><circle cx="4" cy="11" r="2"/><circle cx="10" cy="11" r="2"/><circle cx="4" cy="18" r="2"/><circle cx="10" cy="18" r="2"/></svg>';
+    handle.addEventListener('pointerdown', (e) => startItemDrag(e, row, i));
+    row.appendChild(handle);
+    const num = document.createElement('div');
+    num.className = 'se-num';
+    num.textContent = i + 1;
+    row.appendChild(num);
+    const main = document.createElement('div');
+    main.className = 'se-main';
+    const t = document.createElement('input');
+    t.className = 'se-libre-title';
+    t.placeholder = 'Ex. Échauffement : course, mobilité, jonglage';
+    t.value = it.titre;
+    t.addEventListener('input', () => { it.titre = t.value; it.updatedAt = Date.now(); putSeance(se); });
+    const d = document.createElement('textarea');
+    d.className = 'se-libre-text';
+    d.rows = 1;
+    d.placeholder = 'Détails (facultatif)';
+    d.value = it.texte;
+    d.addEventListener('input', () => { growArea(d); it.texte = d.value; it.updatedAt = Date.now(); putSeance(se); });
+    main.appendChild(t); main.appendChild(d);
+    row.appendChild(main);
+    requestAnimationFrame(() => growArea(d));
+    const act = document.createElement('div');
+    act.className = 'se-actions';
+    const more = document.createElement('button'); more.className = 'mini-btn'; more.textContent = '⋯';
+    more.addEventListener('click', () => openLibreSheet(it.uid));
+    act.appendChild(more);
+    row.appendChild(act);
+    return row;
+  }
+  document.getElementById('seAddLine').addEventListener('click', async () => {
+    const se = curSe();
+    if(!se) return;
+    const it = { uid: newId(), libre: true, titre: '', texte: '', updatedAt: Date.now() };
+    se.items.push(it);
+    await putSeance(se);
+    renderSeance();
+    const inp = seItems.querySelector('.se-item.libre[data-uid="' + it.uid + '"] .se-libre-title');
+    if(inp){ inp.scrollIntoView({ block: 'center', behavior: 'smooth' }); inp.focus(); }
+  });
+  function openLibreSheet(uid){
+    const se = curSe();
+    const it = se && se.items.find(x => x.uid === uid);
+    if(!it) return;
+    actionSheet(it.titre || 'Ligne libre', [
+      ['Transformer en exercice de la bibliothèque', () => libreToExercise(uid)],
+      ['Retirer de la séance', () => removeItem(uid), true],
+    ]);
+  }
+  // La ligne devient un exercice sans schéma dans la bibliothèque ; la séance en garde une copie à la même place
+  async function libreToExercise(uid){
+    const se = curSe();
+    const k = se ? se.items.findIndex(x => x.uid === uid) : -1;
+    if(k < 0) return;
+    const it = se.items[k];
+    if(!it.titre.trim() && !it.texte.trim()){ toast("Écris d'abord quelques mots dans la ligne"); return; }
+    const rec = makeRecord({ fiche: { texte: true, nom: it.titre.trim(), deroulement: it.texte.trim() } });
+    await Store.put(rec);
+    libCache.set(rec.id, rec);
+    se.items[k] = makeItem(rec);
+    await putSeance(se);
+    renderSeance();
+    toast('Ajouté à la bibliothèque : « ' + (rec.fiche.nom || 'Sans nom') + ' »');
+  }
+
   // Glisser-déposer par la poignée (doigt, stylet ou souris)
   function startItemDrag(e, row, index){
     const se = curSe();
@@ -3227,7 +3595,9 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
     const se = curSe();
     if(!se) return;
     const it = se.items.find(x => x.uid === uid);
-    const ok = await openModal({ title: 'Retirer de la séance', message: '« ' + ((it && it.exercise.fiche.nom) || 'Sans nom') + ' » sera retiré de cette séance. L\'exercice reste dans la bibliothèque.', confirmLabel: 'Retirer', danger: true });
+    const isLibre = it && it.libre;
+    const nm = it ? (isLibre ? (it.titre || 'Ligne libre') : (it.exercise.fiche.nom || 'Sans nom')) : 'Sans nom';
+    const ok = await openModal({ title: 'Retirer de la séance', message: '« ' + nm + ' » sera retiré de cette séance.' + (isLibre ? '' : ' L\'exercice reste dans la bibliothèque.'), confirmLabel: 'Retirer', danger: true });
     if(!ok) return;
     se.items = se.items.filter(x => x.uid !== uid);
     await putSeance(se);
@@ -3271,7 +3641,7 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
     });
     const words = norm(pickState.q).split(/\s+/).filter(Boolean);
     const list = [...libCache.values()].filter(r => {
-      const hay = norm([r.fiche.nom, r.fiche.explication, (r.fiche.tags || []).join(' ')].join(' '));
+      const hay = norm(ficheHay(r.fiche));
       if(!words.every(w => hay.includes(w))) return false;
       const rt = new Set((r.fiche.tags || []).map(norm));
       return [...pickState.tags].every(k => rt.has(k));
@@ -3281,8 +3651,7 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
       const row = document.createElement('div');
       const pos = pickState.selected.indexOf(r.id);
       row.className = 'pick-row' + (pos >= 0 ? ' on' : '');
-      const img = document.createElement('img');
-      img.src = thumbUrl(r); img.alt = '';
+      const img = buildThumbBox(r, 'pick-thumb');
       const nm = document.createElement('div');
       nm.className = 'pick-name';
       nm.textContent = r.fiche.nom || 'Sans nom';
@@ -3354,12 +3723,13 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
     se.items.forEach((it, i) => {
       if(i) prog.appendChild(mk('span', 'ps-sep', '·'));
       prog.appendChild(mk('b', '', (i + 1) + '. '));
-      prog.appendChild(document.createTextNode(it.exercise.fiche.nom || 'Sans nom'));
+      prog.appendChild(document.createTextNode(it.libre ? (it.titre || 'Ligne libre') : (it.exercise.fiche.nom || 'Sans nom')));
     });
     printSheet.appendChild(prog);
 
     // Un bloc par exercice
     se.items.forEach((it, i) => {
+      if(it.libre) return;
       const ex = it.exercise;
       const block = mk('div', 'ps-block');
       const head = mk('div', 'ps-bhead');
@@ -3376,12 +3746,12 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
       body.appendChild(court);
 
       const txt = mk('div', 'ps-txt');
-      if(ex.fiche.explication){
+      ficheSections(ex.fiche).forEach(x => {
         const e = mk('div');
-        e.appendChild(mk('div', 'ps-lab', 'Explication'));
-        e.appendChild(mk('div', 'ps-expl', ex.fiche.explication));
+        e.appendChild(mk('div', 'ps-lab', x.label));
+        e.appendChild(mk('div', 'ps-expl', sectionText(x)));
         txt.appendChild(e);
-      }
+      });
       const note = ex.phases[0].description;
       if(note){
         const n = mk('div');
@@ -3485,6 +3855,14 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
     });
   }
   function slotAspect(slot){ const s = courtSize(slot.mode === 'half' ? 'half' : 'full'); return s.h / s.w; }
+  function imgAspect(url){
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => resolve(img.naturalWidth ? img.naturalHeight / img.naturalWidth : null);
+      img.onerror = () => resolve(null);
+      img.src = url;
+    });
+  }
 
   // opts : { kicker, title, theme, categorie, remarque, programme, items:[{ exercise, slot, resultat }] }
   async function buildSheetPdf(opts){
@@ -3545,43 +3923,89 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
     if(opts.programme && opts.items.length > 1){
       label('Programme', M, y + 3);
       doc.setFont('helvetica', 'normal'); doc.setFontSize(9);
-      const prog = opts.items.map((it, i) => (i + 1) + '. ' + pdfText(it.exercise.fiche.nom || 'Sans nom')).join('   ·   ');
+      const prog = opts.items.map((it, i) => (i + 1) + '. ' + pdfText(it.libre ? (it.titre || 'Ligne libre') : (it.exercise.fiche.nom || 'Sans nom'))).join('   ·   ');
       const lines = doc.splitTextToSize(prog, W);
       doc.text(lines, M, y + 7.5);
       y += 7.5 + (lines.length - 1) * 4 + 3;
     }
 
-    // ---- Un bloc par exercice ----
+    // ---- Un bloc par exercice (ou par ligne libre) ----
+    const BOTTOM = PH - M, LH = 4.1;
+    const sepLine = () => { doc.setLineWidth(0.25); doc.setDrawColor(154); doc.line(M, y, M + W, y); };
+    // texte d'une rubrique découpé en lignes ; le déroulement est numéroté (retrait pour les lignes suivantes)
+    const wrapSection = (sec, width) => {
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5);
+      const out = [];
+      if(sec.steps && sec.steps.length > 1){
+        sec.steps.forEach((st, k) => doc.splitTextToSize(pdfText(st), width - 5).forEach((l, j) => out.push({ t: l, dx: 5, num: j ? '' : (k + 1) + '.' })));
+      } else {
+        String(sec.text).split('\n').forEach(par => (par.trim() ? doc.splitTextToSize(pdfText(par.trim()), width) : ['']).forEach(l => out.push({ t: l, dx: 0 })));
+      }
+      return out;
+    };
     for(let i = 0; i < opts.items.length; i++){
       const it = opts.items[i];
-      const ex = it.exercise;
-      const aspect = slotAspect(it.slot);
-      let imgW = W * 0.4, imgH = imgW * aspect;
-      if(imgH > 56){ imgH = 56; imgW = imgH / aspect; }
+
+      // -- Ligne libre : titre + quelques mots, sans cadre ni résultat
+      if(it.libre){
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(11);
+        const nameLines = doc.splitTextToSize(pdfText(it.titre || 'Ligne libre'), W - 12);
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5);
+        const tl = it.texte && it.texte.trim() ? doc.splitTextToSize(pdfText(it.texte.trim()), W - 10) : [];
+        const h = 3.5 + Math.max(7.2, nameLines.length * 4.8 + 1.5) + (tl.length ? tl.length * LH + 1 : 0) + 2.5;
+        if(y + h > BOTTOM && y > M + 30){ doc.addPage(); y = M; }
+        sepLine(); y += 3.5;
+        doc.setDrawColor(0); doc.setLineWidth(0.4); doc.circle(M + 3.6, y + 3.4, 3.4, 'S');
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(10.5); black();
+        doc.text(String(i + 1), M + 3.6, y + 4.9, { align: 'center' });
+        doc.setFontSize(11);
+        doc.text(nameLines, M + 10, y + 4.8);
+        let ly = y + 4.8 + (nameLines.length - 1) * 4.8 + 1.5;
+        if(tl.length){ doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5); grey(); doc.text(tl, M + 10, ly + 3.6); black(); ly += tl.length * LH + 1; }
+        y = Math.max(y + 7.2, ly) + 2.5;
+        continue;
+      }
+
+      const ex = it.exercise, f = normalizeFiche(ex.fiche);
+      // images à gauche : le schéma, puis la photo s'il y en a une
       const boxW = W * 0.4;
-      const tx = M + boxW + 5, tw = W - boxW - 5;
+      const media = [];
+      if(!f.texte && it.slot){
+        const aspect = slotAspect(it.slot);
+        let mw = boxW, mh = mw * aspect;
+        if(mh > 56){ mh = 56; mw = mh / aspect; }
+        media.push({ kind: 'schema', w: mw, h: mh });
+      }
+      if(f.photo){
+        const aspect = await imgAspect(f.photo);
+        if(aspect){
+          let mw = boxW - 3.2, mh = mw * aspect;
+          if(mh > 62){ mh = 62; mw = mh / aspect; }
+          media.push({ kind: 'photo', w: mw, h: mh });
+        }
+      }
+      const mediaH = media.reduce((n, m) => n + m.h + 3.2, 0) + Math.max(0, media.length - 1) * 3;
+      const tx = media.length ? M + boxW + 5 : M + 10;
+      const tw = media.length ? W - boxW - 5 : W - 10;
 
-      // hauteur du texte
-      doc.setFontSize(9.5); doc.setFont('helvetica', 'normal');
-      const expl = ex.fiche.explication ? doc.splitTextToSize(pdfText(ex.fiche.explication), tw) : [];
-      const note = (ex.phases[0] && ex.phases[0].description) ? doc.splitTextToSize(pdfText(ex.phases[0].description), tw) : [];
+      // rubriques de texte
+      const secs = ficheSections(f);
+      const note = ex.phases && ex.phases[0] && ex.phases[0].description;
+      if(note) secs.push({ key: 'note', label: 'Note', text: note });
+      const wrapped = secs.map(x => ({ label: x.label, lines: wrapSection(x, tw) }));
       const evalH = 13;
-      let textH = 0;
-      if(expl.length) textH += 4 + expl.length * 4.1 + 2;
-      if(note.length) textH += 4 + note.length * 4.1 + 2;
-      textH += evalH;
-      doc.setFont('helvetica', 'bold'); doc.setFontSize(12);
-      const tags = (ex.fiche.tags || []).join(' · ');
-      const tagsW = tags ? Math.min(W * 0.4, doc.getTextWidth(pdfText(tags)) * 8 / 12 + 2) : 0;
-      const nameLines = doc.splitTextToSize(pdfText(ex.fiche.nom || 'Sans nom').toUpperCase(), W - 12 - tagsW);
-      const headH = 3.5 + nameLines.length * 5;
-      const blockH = 3.5 + headH + Math.max(imgH + 3.2, textH);
-      if(y + blockH > PH - M && y > M + 30){ doc.addPage(); y = M; }
+      let textH = wrapped.reduce((n, x) => n + 4 + x.lines.length * LH + 2, 0) + evalH;
 
-      // séparateur
-      doc.setLineWidth(0.25); doc.setDrawColor(154); doc.line(M, y, M + W, y);
-      y += 3.5;
-      // numéro + nom + tags
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(12);
+      const tags = f.tags.join(' · ');
+      const tagsW = tags ? Math.min(W * 0.4, doc.getTextWidth(pdfText(tags)) * 8 / 12 + 2) : 0;
+      const nameLines = doc.splitTextToSize(pdfText(f.nom || 'Sans nom').toUpperCase(), W - 12 - tagsW);
+      const headH = 3.5 + nameLines.length * 5;
+      const blockH = 3.5 + headH + Math.max(mediaH, textH);
+      if(y + blockH > BOTTOM && y > M + 30){ doc.addPage(); y = M; }
+
+      // séparateur, numéro, nom, tags
+      sepLine(); y += 3.5;
       doc.setFillColor(0, 0, 0); doc.circle(M + 3.6, y + 3.4, 3.6, 'F');
       doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(10.5);
       doc.text(String(i + 1), M + 3.6, y + 4.9, { align: 'center' });
@@ -3589,25 +4013,42 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
       doc.text(nameLines, M + 10, y + 5);
       if(tags){ doc.setFont('helvetica', 'normal'); doc.setFontSize(8); grey(); doc.text(doc.splitTextToSize(pdfText(tags), tagsW), M + W, y + 4.5, { align: 'right' }); black(); }
       y += headH;
+      const startPage = doc.internal.getNumberOfPages();
 
-      // schéma encadré
-      const png = await svgToPng(renderThumb(it.slot, true), Math.round(imgW * 12), Math.round(imgH * 12));
-      doc.setDrawColor(0); doc.setLineWidth(0.3);
-      doc.roundedRect(M, y, boxW, imgH + 3.2, 2, 2, 'S');
-      if(png) doc.addImage(png, 'PNG', M + (boxW - imgW) / 2, y + 1.6, imgW, imgH);
+      // images encadrées
+      let my = y;
+      for(const m of media){
+        doc.setDrawColor(0); doc.setLineWidth(0.3);
+        doc.roundedRect(M, my, boxW, m.h + 3.2, 2, 2, 'S');
+        if(m.kind === 'schema'){
+          const png = await svgToPng(renderThumb(it.slot, true), Math.round(m.w * 12), Math.round(m.h * 12));
+          if(png) doc.addImage(png, 'PNG', M + (boxW - m.w) / 2, my + 1.6, m.w, m.h);
+        } else {
+          try{ doc.addImage(f.photo, f.photo.indexOf('image/png') > 0 ? 'PNG' : 'JPEG', M + (boxW - m.w) / 2, my + 1.6, m.w, m.h); }catch(err){}
+        }
+        my += m.h + 3.2 + 3;
+      }
 
-      // texte
+      // texte (passe à la page suivante si une fiche est très longue)
       let ty = y;
-      const para = (title, lines) => {
-        label(title, tx, ty + 3);
+      const room = (h) => { if(ty + h > BOTTOM){ doc.addPage(); ty = M; } };
+      wrapped.forEach(x => {
+        room(4 + LH);
+        label(x.label, tx, ty + 3);
+        ty += 4;
         doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5); black();
-        doc.text(lines, tx, ty + 7.3);
-        ty += 4 + lines.length * 4.1 + 2;
-      };
-      if(expl.length) para('Explication', expl);
-      if(note.length) para('Note', note);
-      // critère + résultat
-      const ey = Math.max(ty, y + Math.max(imgH + 3.2, textH) - evalH);
+        x.lines.forEach(l => {
+          room(LH);
+          if(l.num){ doc.setFont('helvetica', 'bold'); doc.text(l.num, tx, ty + 3.3); doc.setFont('helvetica', 'normal'); }
+          doc.text(l.t, tx + l.dx, ty + 3.3);
+          ty += LH;
+        });
+        ty += 2;
+      });
+      const samePage = doc.internal.getNumberOfPages() === startPage;
+      // critère + résultat, aligné en bas du bloc
+      let ey = samePage ? Math.max(ty, y + Math.max(mediaH, textH) - evalH) : ty;
+      if(ey + evalH > BOTTOM){ doc.addPage(); ey = M; }
       const cw = tw * 0.6;
       doc.setDrawColor(0); doc.setLineWidth(0.3);
       doc.roundedRect(tx, ey, tw, evalH, 2, 2, 'S');
@@ -3616,12 +4057,13 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
       label('Résultat', tx + cw + 2.5, ey + 3.8);
       doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5); black();
       const writeLine = (x1, x2) => { doc.setLineDashPattern([0.5, 0.8], 0); doc.setLineWidth(0.25); doc.line(x1, ey + 10, x2, ey + 10); doc.setLineDashPattern([], 0); };
-      if(ex.fiche.reussite) doc.text(doc.splitTextToSize(pdfText(ex.fiche.reussite), cw - 5).slice(0, 2), tx + 2.5, ey + 8.4);
+      if(f.reussite) doc.text(doc.splitTextToSize(pdfText(f.reussite), cw - 5).slice(0, 2), tx + 2.5, ey + 8.4);
       else writeLine(tx + 2.5, tx + cw - 2.5);
       if(it.resultat) doc.text(doc.splitTextToSize(pdfText(it.resultat), tw - cw - 5).slice(0, 2), tx + cw + 2.5, ey + 8.4);
       else writeLine(tx + cw + 2.5, tx + tw - 2.5);
 
-      y += Math.max(imgH + 3.2, ey + evalH - y) + 4;
+      const endPage = doc.internal.getNumberOfPages() === startPage;
+      y = endPage ? Math.max(y + mediaH, ey + evalH) + 4 : ey + evalH + 4;
     }
     return doc.output('blob');
   }
@@ -3630,15 +4072,17 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
   async function exportSeancePdf(id){
     const se = seCache.get(id || currentSeanceId);
     if(!se) return;
-    if(!se.items.length){ toast("Ajoute des exercices avant de créer le PDF"); return; }
+    const items = se.items.filter(it => !it.libre || it.titre.trim() || it.texte.trim());
+    if(!items.length){ toast("Ajoute des exercices avant de créer le PDF"); return; }
     if(pdfBusy) return;
     pdfBusy = true;
     toast('Préparation du PDF…');
     try{
       const blob = await buildSheetPdf({
         kicker: "Séance d'entraînement", title: formatDate(se.date, true), theme: se.theme, categorie: se.categorie,
-        remarque: se.remarque, programme: true, count: plural(se.items.length, 'exercice', 'exercices'),
-        items: se.items.map(it => ({ exercise: it.exercise, slot: it.exercise.phases[0].evolutions[0].slot, resultat: it.resultat }))
+        remarque: se.remarque, programme: true, count: plural(items.length, 'exercice', 'exercices'),
+        items: items.map(it => it.libre ? { libre: true, titre: it.titre, texte: it.texte }
+          : { exercise: it.exercise, slot: it.exercise.fiche.texte ? null : it.exercise.phases[0].evolutions[0].slot, resultat: it.resultat })
       });
       deliverFile(blob, 'Seance_' + se.date + (se.theme ? '_' + slug(se.theme) : '') + '.pdf', 'PDF prêt');
     }catch(err){ toast('Impossible de créer le PDF'); }
@@ -3649,6 +4093,11 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
     pdfBusy = true;
     toast('Préparation du PDF…');
     try{
+      if(editSurface === 'text' && txData){
+        const blob = await buildSheetPdf({ kicker: 'Exercice', title: txData.fiche.nom || 'Exercice', items: [{ exercise: currentData(), slot: null, resultat: '' }] });
+        deliverFile(blob, (slug(txData.fiche.nom) || 'exercice-volley') + '.pdf', 'PDF prêt');
+        return;
+      }
       saveCurrentIntoSlot();
       const data = buildExportData();
       const ph = data.phases[curPhase], ev = ph.evolutions[curEvo];
@@ -4484,8 +4933,9 @@ if(window.navigator.standalone) document.documentElement.classList.add('standalo
   showView('library');
   (async () => {
     await Store.open();
-    try{ (await Store.all()).forEach(r => libCache.set(r.id, r)); }catch(err){}
-    try{ (await Store.all('sessions')).forEach(r => seCache.set(r.id, r)); }catch(err){}
+    // à la lecture, chaque enregistrement est remis au format actuel (ex. ancienne « explication » → déroulement)
+    try{ (await Store.all()).forEach(r => { try{ libCache.set(r.id, { ...r, ...normalizeExercise(r) }); }catch(e){ libCache.set(r.id, r); } }); }catch(err){}
+    try{ (await Store.all('sessions')).forEach(r => { try{ seCache.set(r.id, normalizeSeance(r, true)); }catch(e){ seCache.set(r.id, r); } }); }catch(err){}
     try{ (await Store.all('players')).forEach(r => plCache.set(r.id, r)); }catch(err){}
     try{ (await Store.all('matches')).forEach(r => { try{ maCache.set(r.id, Object.assign({}, r, normalizeMatch(r, true))); }catch(e){ maCache.set(r.id, r); } }); }catch(err){}
     await migrateLegacyDraft();
